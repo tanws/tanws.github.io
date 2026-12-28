@@ -13,9 +13,9 @@ const countSub = pubs.filter((p) => p.data.category === 'submitted').length;
   <article class="cv">
     <div class="cv-top">
       <div>
-        <h1>{site.author} <span class="degree">{site.degree}</span></h1>
+        <h1>{site.author} <span class="degree">{site.degree} · {site.nameZh}</span></h1>
         <p class="muted" style="margin:0.2rem 0">
-          {site.role} · {site.organization.name}, {site.location}
+          {site.role} · {site.organization.name} ({site.organization.nameZh}), {site.location}
         </p>
         <p class="muted" style="margin:0.2rem 0;font-size:0.9rem">
           <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> · Last updated: {site.cvUpdated}

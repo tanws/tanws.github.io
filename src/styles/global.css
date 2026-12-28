@@ -63,6 +63,7 @@ main.container { padding-bottom: 4rem; min-height: 70vh; }
 .profile .avatar { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
 .profile h1 { margin: 1rem 0 0.25rem; font-size: 1.6rem; }
 .profile .role { margin: 0; color: var(--muted); }
+.profile .name-zh { margin: 0 0 0.35rem; color: var(--muted); font-size: 1rem; letter-spacing: 0.12em; }
 .profile .loc { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.9rem; }
 .degree { font-weight: 400; font-size: 0.65em; color: var(--muted); }
 .muted { color: var(--muted); }

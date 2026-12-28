@@ -15,6 +15,7 @@ const c = site.contact;
     <div class="side">
       <img class="avatar" src="/avatar.jpg" alt={site.author} width="200" height="200" />
       <h1>{site.author} <span class="degree">{site.degree}</span></h1>
+      <p class="name-zh">{site.nameZh}</p>
       <p class="role">{site.role}</p>
       <p class="role">
         {site.organization.url ? (
@@ -23,6 +24,7 @@ const c = site.contact;
           site.organization.name
         )}
       </p>
+      <p class="loc">{site.organization.nameZh}</p>
       <p class="loc">{site.location}</p>
       <div class="social">
         {site.social.map((s) => <a href={s.url} rel="me noopener">{s.label}</a>)}

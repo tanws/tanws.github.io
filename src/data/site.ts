@@ -1,15 +1,23 @@
 ﻿// Single source of truth for personal info. Edit here, the whole site updates.
 export const site = {
-  title: 'Wangshu Tan',
-  description: 'Homepage of Wangshu Tan',
+  title: 'Wangshu Tan (檀望舒)',
+  description:
+    'Homepage of Wangshu Tan (檀望舒), Chief Technology Officer at 3D Space Software Co., Ltd. (三维时空软件股份有限公司), Fuzhou, China. Research in lidar remote sensing, aerosols, clouds, and weather modification.',
+  keywords:
+    'Wangshu Tan, 檀望舒, 3D Space Software, 三维时空软件股份有限公司, lidar remote sensing, 激光雷达, atmospheric physics, 大气物理, 北京大学, 北京理工大学, aerosols, clouds, weather modification, 人工影响天气',
   url: 'https://tanwangshu.com',
   author: 'Wangshu Tan',
+  nameZh: '檀望舒',
   degree: 'Ph.D.',
   role: 'Chief Technology Officer',
-  organization: { name: '3D Space Software Co., Ltd.', url: '' },
+  organization: {
+    name: '3D Space Software Co., Ltd.',
+    nameZh: '三维时空软件股份有限公司',
+    url: '',
+  },
   location: 'Fuzhou 350108, China',
   bio: [
-    'Wangshu Tan is the Chief Technology Officer at 3D Space Software Co., Ltd., Fuzhou, China. Previously, he worked as a Post-Doctoral Researcher and Research Assistant at the School of Optics and Photonics, Beijing Institute of Technology (2020–2024), and received his Ph.D. in Atmospheric Physics and Atmospheric Environment from Peking University (2020).',
+    'Wangshu Tan (檀望舒) is the Chief Technology Officer at 3D Space Software Co., Ltd. (三维时空软件股份有限公司), Fuzhou, China. Previously, he worked as a Post-Doctoral Researcher and Research Assistant at the School of Optics and Photonics, Beijing Institute of Technology (2020–2024), and received his Ph.D. in Atmospheric Physics and Atmospheric Environment from Peking University (2020).',
     'His work focuses on lidar remote sensing of atmospheric parameters, remote sensing and in situ observations of aerosols and clouds, cloud and precipitation microphysics, and research and development of weather modification equipment.',
   ],
   interests: [
@@ -25,13 +33,13 @@ export const site = {
     {
       period: '2025 – present',
       title: 'Chief Technology Officer',
-      organization: '3D Space Software Co., Ltd.',
+      organization: '3D Space Software Co., Ltd. (三维时空软件股份有限公司)',
       location: 'Fuzhou, China',
     },
     {
       period: '2024',
       title: 'Researcher, Product Leader',
-      organization: 'Institute of Equipment Research, 3D Space Software Co., Ltd.',
+      organization: 'Institute of Equipment Research, 3D Space Software Co., Ltd. (三维时空软件股份有限公司)',
       location: 'Fuzhou, China',
     },
     {
@@ -122,7 +130,7 @@ export const site = {
   },
   contact: {
     email: 'tanws@3d-space.cn',
-    address: '3D Space Software Co., Ltd., Fuzhou 350108, China',
+    address: '3D Space Software Co., Ltd. (三维时空软件股份有限公司), Fuzhou 350108, China',
     office: '',
   },
   cv: '/cv/',
