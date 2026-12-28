@@ -1,4 +1,4 @@
----
+﻿---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
@@ -18,11 +18,11 @@ const countSub = pubs.filter((p) => p.data.category === 'submitted').length;
           {site.role} · {site.organization.name}, {site.location}
         </p>
         <p class="muted" style="margin:0.2rem 0;font-size:0.9rem">
-          <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> · {site.contact.phone} · Last updated: {site.cvUpdated}
+          <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> · Last updated: {site.cvUpdated}
         </p>
       </div>
       <div class="cv-actions no-print">
-        <a class="btn" href={site.cvDocx} download>Download .docx</a>
+        <a class="btn" href={site.cvPdf} download>Download PDF</a>
         <button class="btn" type="button" onclick="window.print()">Print / PDF</button>
       </div>
     </div>
@@ -135,3 +135,4 @@ const countSub = pubs.filter((p) => p.data.category === 'submitted').length;
     </section>
   </article>
 </Base>
+

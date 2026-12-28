@@ -9,4 +9,5 @@ abstract: "Complexly distributed aerosol particles have significant impacts on c
 summary: ""
 featured: false
 correspondingAuthor: true
+pdf: "/papers/two-practical-methods-to-retrieve-aerosol-optical-properties-from-coherent-doppler-lidar.pdf"
 ---

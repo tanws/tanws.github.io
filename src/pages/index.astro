@@ -1,4 +1,4 @@
----
+﻿---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PubItem from '../components/PubItem.astro';
@@ -103,8 +103,8 @@ const c = site.contact;
     <h2>Contact</h2>
     <dl>
       <dt>Email</dt><dd><a href={`mailto:${c.email}`}>{c.email}</a></dd>
-      <dt>Phone</dt><dd>{c.phone}</dd>
       <dt>Address</dt><dd>{c.address}{c.office && <><br />{c.office}</>}</dd>
     </dl>
   </section>
 </Base>
+

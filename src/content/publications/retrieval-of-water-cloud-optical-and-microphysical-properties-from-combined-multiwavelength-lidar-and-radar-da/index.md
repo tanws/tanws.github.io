@@ -9,4 +9,5 @@ abstract: "The remote sensing of water clouds is useful for studying their spati
 summary: ""
 featured: false
 correspondingAuthor: true
+pdf: "/papers/retrieval-of-water-cloud-optical-and-microphysical-properties-from-combined-multiwavelength-lidar-and-radar-da.pdf"
 ---

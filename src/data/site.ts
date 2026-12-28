@@ -1,4 +1,4 @@
-// Single source of truth for personal info. Edit here, the whole site updates.
+﻿// Single source of truth for personal info. Edit here, the whole site updates.
 export const site = {
   title: 'Wangshu Tan',
   description: 'Homepage of Wangshu Tan',
@@ -122,13 +122,11 @@ export const site = {
   },
   contact: {
     email: 'tanws@3d-space.cn',
-    phone: '+86 13811703616',
     address: '3D Space Software Co., Ltd., Fuzhou 350108, China',
     office: '',
   },
   cv: '/cv/',
-  cvDocx: '/files/cv.docx',
-  cvPdfLegacy: '/files/cv.pdf',
+  cvPdf: '/files/CV-Wangshu-Tan.pdf',
   cvUpdated: '2025-10-20',
   // Names bolded in author lists.
   selfNames: ['Wangshu Tan', '檀望舒'],
@@ -150,3 +148,4 @@ export const site = {
     { label: 'Contact', href: '/#contact' },
   ],
 };
+
