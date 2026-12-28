@@ -1,0 +1,110 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PubItem from '../components/PubItem.astro';
+import { site } from '../data/site';
+
+const all = (await getCollection('publications')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const featured = all.filter((p) => p.data.featured);
+const recent = all.filter((p) => p.data.category === 'english').slice(0, 8);
+const c = site.contact;
+---
+
+<Base>
+  <section class="profile" id="about">
+    <div class="side">
+      <img class="avatar" src="/avatar.jpg" alt={site.author} width="200" height="200" />
+      <h1>{site.author} <span class="degree">{site.degree}</span></h1>
+      <p class="role">{site.role}</p>
+      <p class="role">
+        {site.organization.url ? (
+          <a href={site.organization.url}>{site.organization.name}</a>
+        ) : (
+          site.organization.name
+        )}
+      </p>
+      <p class="loc">{site.location}</p>
+      <div class="social">
+        {site.social.map((s) => <a href={s.url} rel="me noopener">{s.label}</a>)}
+      </div>
+    </div>
+    <div>
+      <h2 style="margin-top:0">Biography</h2>
+      {site.bio.map((p) => <p>{p}</p>)}
+      <div class="cols">
+        <div>
+          <h3>Research Interests</h3>
+          <ul>{site.interests.map((i) => <li>{i}</li>)}</ul>
+        </div>
+        <div>
+          <h3>Education</h3>
+          <ul>
+            {site.education.map((e) => (
+              <li>
+                <strong>{e.degree}</strong>, {e.period}
+                <small>{e.school}</small>
+                {e.minor && <small>Minor: {e.minor}</small>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <ul class="timeline">
+      {site.experience.map((exp) => (
+        <li>
+          <span class="period">{exp.period}</span>
+          <div>
+            <strong>{exp.title}</strong>
+            <div class="muted">{exp.organization} · {exp.location}</div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {featured.length > 0 && (
+    <section id="featured">
+      <h2>Featured Publications</h2>
+      {featured.map((p) => <PubItem pub={p} showSummary />)}
+    </section>
+  )}
+
+  <section id="recent">
+    <h2>Recent Publications</h2>
+    {recent.map((p) => <PubItem pub={p} />)}
+    <p class="more"><a class="btn" href="/publications/">All {all.length} publications →</a></p>
+  </section>
+
+  <section id="grants">
+    <h2>Grants &amp; Awards</h2>
+    <ul class="simple-list">
+      {site.grants.map((g) => (
+        <li>
+          <strong>{g.title}</strong>
+          <small class="muted">{g.funder} ({g.grantNo}) · {g.period} · {g.amount}</small>
+        </li>
+      ))}
+      {site.awards.map((a) => (
+        <li>
+          <strong>{a.title}</strong>
+          <small class="muted">{a.organization} · {a.year}</small>
+        </li>
+      ))}
+    </ul>
+    <p class="more"><a class="btn" href="/cv/">Full CV (talks, service &amp; more) →</a></p>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <dl>
+      <dt>Email</dt><dd><a href={`mailto:${c.email}`}>{c.email}</a></dd>
+      <dt>Phone</dt><dd>{c.phone}</dd>
+      <dt>Address</dt><dd>{c.address}{c.office && <><br />{c.office}</>}</dd>
+    </dl>
+  </section>
+</Base>

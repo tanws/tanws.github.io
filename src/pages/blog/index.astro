@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<Base title="Blog" description="Blog of Wangshu Tan">
+  <h1 style="margin-top:2.5rem">Blog</h1>
+  {
+    posts.length === 0 ? (
+      <p class="empty">No posts yet. Add Markdown files to <code>src/content/posts/</code>.</p>
+    ) : (
+      <ul class="post-list">
+        {posts.map((p) => (
+          <li>
+            <time datetime={p.data.date.toISOString()}>{p.data.date.toISOString().slice(0, 10)}</time>
+            <h3 style="margin:.15rem 0"><a href={`/blog/${p.id}/`}>{p.data.title}</a></h3>
+            {p.data.description && <p style="margin:0">{p.data.description}</p>}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Base>

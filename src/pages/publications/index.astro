@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PubItem from '../../components/PubItem.astro';
+
+const all = (await getCollection('publications')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const years = [...new Set(all.map((p) => p.data.date.getFullYear()))];
+const counts = {
+  english: all.filter((p) => p.data.category === 'english').length,
+  chinese: all.filter((p) => p.data.category === 'chinese').length,
+  submitted: all.filter((p) => p.data.category === 'submitted').length,
+};
+---
+
+<Base title="Publications" description="Publications of Wangshu Tan">
+  <h1 style="margin-top:2.5rem">Publications</h1>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Search title, author, journal…" aria-label="Search publications" />
+    <select id="cat" aria-label="Filter by category">
+      <option value="">All ({all.length})</option>
+      <option value="english">Peer-Reviewed English ({counts.english})</option>
+      <option value="chinese">Chinese ({counts.chinese})</option>
+      <option value="submitted">Submitted / Preprint ({counts.submitted})</option>
+    </select>
+    <select id="year" aria-label="Filter by year">
+      <option value="">All years</option>
+      {years.map((y) => <option value={y}>{y}</option>)}
+    </select>
+    <label class="chk">
+      <input id="lead" type="checkbox" /> First / Corr. author
+    </label>
+  </div>
+  <p class="count"><span id="n">{all.length}</span> publications</p>
+  <div id="list">
+    {
+      years.map((y) => (
+        <section class="year-group" data-year={y}>
+          <h2 class="year-head">{y}</h2>
+          {all.filter((p) => p.data.date.getFullYear() === y).map((p) => <PubItem pub={p} />)}
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<script>
+  const q = document.getElementById('q') as HTMLInputElement;
+  const cat = document.getElementById('cat') as HTMLSelectElement;
+  const year = document.getElementById('year') as HTMLSelectElement;
+  const lead = document.getElementById('lead') as HTMLInputElement;
+  const n = document.getElementById('n')!;
+  function apply() {
+    const term = q.value.trim().toLowerCase();
+    let count = 0;
+    document.querySelectorAll<HTMLElement>('.year-group').forEach((g) => {
+      let visible = 0;
+      g.querySelectorAll<HTMLElement>('.pub').forEach((el) => {
+        const ok =
+          (!term || el.dataset.search!.includes(term)) &&
+          (!cat.value || el.dataset.category === cat.value) &&
+          (!year.value || el.dataset.year === year.value) &&
+          (!lead.checked || el.dataset.lead === '1');
+        el.hidden = !ok;
+        if (ok) visible++;
+      });
+      g.hidden = visible === 0;
+      count += visible;
+    });
+    n.textContent = String(count);
+  }
+  q.addEventListener('input', apply);
+  cat.addEventListener('change', apply);
+  year.addEventListener('change', apply);
+  lead.addEventListener('change', apply);
+</script>

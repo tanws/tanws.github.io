@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { site } from '../data/site';
+
+interface Props {
+  pub: CollectionEntry<'publications'>;
+  showSummary?: boolean;
+}
+const { pub, showSummary = false } = Astro.props;
+const d = pub.data;
+const year = d.date.getFullYear();
+const isSelf = (name: string) => site.selfNames.includes(name);
+const isFirst = d.authors.length > 0 && isSelf(d.authors[0]);
+const isLead = isFirst || d.correspondingAuthor;
+const searchText = `${d.title} ${d.titleEn} ${d.authors.join(' ')} ${d.venue} ${year}`.toLowerCase();
+---
+
+<article
+  class="pub"
+  data-year={year}
+  data-category={d.category}
+  data-lead={isLead ? '1' : '0'}
+  data-search={searchText}
+>
+  <h3>
+    <a href={`/publications/${pub.id}/`}>{d.title}</a>
+  </h3>
+  {d.titleEn && <p class="title-en">{d.titleEn}</p>}
+  <p class="authors">
+    {d.authors.map((a, i) => (
+      <>
+        {isSelf(a) ? <strong>{a}{d.correspondingAuthor ? '*' : ''}</strong> : a}
+        {i < d.authors.length - 1 ? ', ' : ''}
+      </>
+    ))}
+  </p>
+  <p class="meta">
+    ({year}). {d.venue && <em>{d.venueShort || d.venue}</em>}
+    {d.note && <span class="badge muted">{d.note}</span>}
+    {d.category === 'chinese' && <span class="badge">中文</span>}
+    {d.correspondingAuthor && <span class="badge accent">Corr.</span>}
+    {!d.correspondingAuthor && isFirst && <span class="badge accent">First</span>}
+  </p>
+  {showSummary && d.summary && <p class="summary">{d.summary}</p>}
+  <p class="links">
+    <a href={`/publications/${pub.id}/`}>Details</a>
+    {d.pdf && <a href={d.pdf}>PDF</a>}
+    {d.dataset && <a href={d.dataset}>Dataset</a>}
+    {d.code && <a href={d.code}>Code</a>}
+    {d.doi && <a href={`https://doi.org/${d.doi}`}>DOI</a>}
+  </p>
+</article>
