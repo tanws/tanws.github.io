@@ -3,7 +3,13 @@ import { site } from '../data/site';
 ---
 
 <footer class="site-footer">
-  <div class="container">
-    © {new Date().getFullYear()} {site.author}. All rights reserved.
+  <div class="footer-inner">
+    <span>
+      © {new Date().getFullYear()} {site.author} ({site.nameZh})
+    </span>
+    <span class="footer-coords">
+      <span class="lang-en">WEATHER MODIFICATION &amp; ATMOSPHERIC PHYSICS · FUZHOU, CHINA</span>
+      <span class="lang-zh">人工影响天气与大气物理 · 中国 福州</span>
+    </span>
   </div>
 </footer>

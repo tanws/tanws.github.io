@@ -5,6 +5,9 @@ authors: ["王存贵", "初奕琦", "檀望舒", "贺千山", "李成才"]
 date: "2018-09-01"
 venue: "大气科学"
 venueShort: "大气科学"
+volume: "42"
+issue: "5"
+pages: "1133-1145"
 doi: "10.3878/j.issn.1006-9895.1711.17218"
 category: "chinese"
 ---

@@ -5,6 +5,9 @@ authors: ["郭磐", "邓延宝", "王立福", "陈思颖", "檀望舒", "张寅�
 date: "2022-06-01"
 venue: "光子学报"
 venueShort: "光子学报"
+volume: "51"
+issue: "6"
+pages: "0622002"
 doi: "10.3788/gzxb20225106.0622002"
 category: "chinese"
 ---

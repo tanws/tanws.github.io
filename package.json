@@ -16,6 +16,9 @@
     "@astrojs/mdx": "^8.2.1",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/outfit": "^6.0.0",
+    "@fontsource/noto-sans-sc": "^6.0.0",
     "@iconify-json/academicons": "^1.2.4",
     "@iconify-json/lucide": "^1.2.169",
     "@iconify/utils": "^3.1.8",
@@ -26,4 +29,3 @@
     "remark-math": "^6.0.0"
   }
 }
-

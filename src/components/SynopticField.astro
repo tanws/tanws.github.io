@@ -1,0 +1,230 @@
+---
+// Architectural marching-squares synoptic pressure field (isobars in hPa).
+// Responds to document.documentElement.dataset.theme ('dark' | 'light').
+---
+
+<div class="synoptic-wrap" aria-hidden="true">
+  <canvas id="synoptic-canvas"></canvas>
+  <div class="synoptic-fade"></div>
+</div>
+
+<script>
+  const canvas = document.getElementById('synoptic-canvas') as HTMLCanvasElement | null;
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let width = 0;
+    let height = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let rafId = 0;
+    let inView = true;
+    let lastT = 4000;
+
+    const LEVELS = [1004, 1008, 1012, 1016, 1020, 1024];
+
+    function getAccentRGB(dark: boolean): string {
+      return dark ? '96, 165, 250' : '37, 99, 235';
+    }
+
+    function isDark() {
+      return document.documentElement.dataset.theme !== 'light';
+    }
+
+    // Smooth 2D scalar atmospheric pressure field (hPa)
+    function pressureAt(nx: number, ny: number, t: number): number {
+      const drift = t * 0.000045;
+      // High pressure ridge (upper-right)
+      const hx = 0.74 + Math.sin(drift * 1.3) * 0.06;
+      const hy = 0.34 + Math.cos(drift * 0.9) * 0.05;
+      const dH2 = ((nx - hx) * 1.25) ** 2 + ((ny - hy) * 1.55) ** 2;
+      const high = 16.5 * Math.exp(-dH2 / 0.24);
+
+      // Low pressure trough (lower-left)
+      const lx = 0.18 + Math.cos(drift * 1.1) * 0.05;
+      const ly = 0.72 + Math.sin(drift * 0.8) * 0.06;
+      const dL2 = ((nx - lx) * 1.15) ** 2 + ((ny - ly) * 1.45) ** 2;
+      const low = -13.5 * Math.exp(-dL2 / 0.22);
+
+      // Subtle baroclinic planetary wave
+      const wave =
+        2.1 * Math.sin(nx * 5.2 + drift * 2.1 + ny * 1.8) +
+        1.2 * Math.cos(ny * 4.6 - drift * 1.4 - nx * 1.5);
+
+      return 1012 + high + low + wave;
+    }
+
+    function resize() {
+      if (!canvas?.parentElement) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      width = Math.max(320, Math.floor(rect.width));
+      height = Math.max(360, Math.floor(rect.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    // Linear interpolation along cell edge for smooth marching squares
+    function interp(x1: number, y1: number, v1: number, x2: number, y2: number, v2: number, level: number): [number, number] {
+      const denom = v2 - v1;
+      const mu = Math.abs(denom) < 1e-6 ? 0.5 : (level - v1) / denom;
+      return [x1 + mu * (x2 - x1), y1 + mu * (y2 - y1)];
+    }
+
+    function drawFrame(t: number) {
+      if (!ctx) return;
+      lastT = t;
+      const dark = isDark();
+      const rgb = getAccentRGB(dark);
+      const baseLineRGB = dark ? '226, 232, 240' : '15, 23, 42';
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Sample pressure field onto coarse grid
+      const cell = width < 700 ? 28 : 24;
+      const cols = Math.ceil(width / cell) + 1;
+      const rows = Math.ceil(height / cell) + 1;
+      const field = new Float32Array(rows * cols);
+
+      for (let j = 0; j < rows; j++) {
+        const ny = (j * cell) / height;
+        for (let i = 0; i < cols; i++) {
+          const nx = (i * cell) / width;
+          field[j * cols + i] = pressureAt(nx, ny, t);
+        }
+      }
+
+      // Draw marching-squares isobars
+      ctx.save();
+      LEVELS.forEach((level) => {
+        const isMajor = level === 1012 || level === 1020;
+        ctx.strokeStyle = isMajor
+          ? `rgba(${rgb}, ${dark ? 0.24 : 0.26})`
+          : `rgba(${baseLineRGB}, ${dark ? 0.095 : 0.09})`;
+        ctx.lineWidth = isMajor ? 1 : 0.75;
+        ctx.beginPath();
+
+        for (let j = 0; j < rows - 1; j++) {
+          const y0 = j * cell;
+          const y1 = y0 + cell;
+          for (let i = 0; i < cols - 1; i++) {
+            const x0 = i * cell;
+            const x1 = x0 + cell;
+
+            const vTL = field[j * cols + i];
+            const vTR = field[j * cols + i + 1];
+            const vBR = field[(j + 1) * cols + i + 1];
+            const vBL = field[(j + 1) * cols + i];
+
+            let mask = 0;
+            if (vTL >= level) mask |= 8;
+            if (vTR >= level) mask |= 4;
+            if (vBR >= level) mask |= 2;
+            if (vBL >= level) mask |= 1;
+            if (mask === 0 || mask === 15) continue;
+
+            const top = () => interp(x0, y0, vTL, x1, y0, vTR, level);
+            const right = () => interp(x1, y0, vTR, x1, y1, vBR, level);
+            const bottom = () => interp(x0, y1, vBL, x1, y1, vBR, level);
+            const left = () => interp(x0, y0, vTL, x0, y1, vBL, level);
+
+            const seg = (a: [number, number], b: [number, number]) => {
+              ctx.moveTo(a[0], a[1]);
+              ctx.lineTo(b[0], b[1]);
+            };
+
+            switch (mask) {
+              case 1: case 14: seg(left(), bottom()); break;
+              case 2: case 13: seg(bottom(), right()); break;
+              case 3: case 12: seg(left(), right()); break;
+              case 4: case 11: seg(top(), right()); break;
+              case 5: seg(left(), top()); seg(bottom(), right()); break;
+              case 6: case 9: seg(top(), bottom()); break;
+              case 7: case 8: seg(left(), top()); break;
+              case 10: seg(left(), bottom()); seg(top(), right()); break;
+            }
+          }
+        }
+        ctx.stroke();
+      });
+
+      // Quiet meteorological High / Low center markers + pressure readouts
+      const drift = t * 0.000045;
+      const hx = (0.74 + Math.sin(drift * 1.3) * 0.06) * width;
+      const hy = (0.34 + Math.cos(drift * 0.9) * 0.05) * height;
+      const lx = (0.18 + Math.cos(drift * 1.1) * 0.05) * width;
+      const ly = (0.72 + Math.sin(drift * 0.8) * 0.06) * height;
+
+      ctx.font = '600 10px "JetBrains Mono Variable", "JetBrains Mono", monospace';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+
+      // H center
+      ctx.fillStyle = `rgba(${rgb}, ${dark ? 0.55 : 0.65})`;
+      ctx.fillText('H', hx, hy - 5);
+      ctx.font = '400 9px "JetBrains Mono Variable", "JetBrains Mono", monospace';
+      ctx.fillStyle = `rgba(${rgb}, ${dark ? 0.38 : 0.48})`;
+      ctx.fillText('1024 hPa', hx, hy + 8);
+
+      // L center
+      ctx.font = '600 10px "JetBrains Mono Variable", "JetBrains Mono", monospace';
+      ctx.fillStyle = `rgba(${baseLineRGB}, ${dark ? 0.36 : 0.45})`;
+      ctx.fillText('L', lx, ly - 5);
+      ctx.font = '400 9px "JetBrains Mono Variable", "JetBrains Mono", monospace';
+      ctx.fillStyle = `rgba(${baseLineRGB}, ${dark ? 0.24 : 0.32})`;
+      ctx.fillText('1000 hPa', lx, ly + 8);
+
+      ctx.restore();
+    }
+
+    function loop(t: number) {
+      if (!inView || document.hidden) {
+        rafId = 0;
+        return;
+      }
+      drawFrame(t);
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function start() {
+      if (prefersReduced) {
+        drawFrame(lastT);
+        return;
+      }
+      if (!rafId && inView && !document.hidden) {
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    resize();
+    start();
+
+    window.addEventListener('resize', () => {
+      resize();
+      if (prefersReduced) drawFrame(lastT);
+    }, { passive: true });
+
+    const io = new IntersectionObserver((entries) => {
+      inView = entries.some((e) => e.isIntersecting);
+      if (inView) start();
+      else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    });
+    io.observe(canvas);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (!document.hidden) start();
+    });
+
+    const mo = new MutationObserver(() => drawFrame(lastT));
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+</script>

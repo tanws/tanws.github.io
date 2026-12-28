@@ -15,6 +15,9 @@ const publications = defineCollection({
       date: z.coerce.date(),
       venue: z.string().default(''),
       venueShort: z.string().default(''),
+      volume: z.string().default(''),
+      issue: z.string().default(''),
+      pages: z.string().default(''),
       doi: z.string().default(''),
       abstract: z.string().default(''),
       summary: z.string().default(''),
@@ -29,16 +32,4 @@ const publications = defineCollection({
     }),
 });
 
-// Blog posts: `src/content/posts/*.md` or `*.mdx` (LaTeX math supported).
-const posts = defineCollection({
-  loader: glob({ base: './src/content/posts', pattern: '**/*.{md,mdx}' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string().default(''),
-    date: z.coerce.date(),
-    tags: z.array(z.string()).default([]),
-    draft: z.boolean().default(false),
-  }),
-});
-
-export const collections = { publications, posts };
+export const collections = { publications };

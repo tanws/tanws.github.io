@@ -14,14 +14,19 @@ const year = d.date.getFullYear();
 const { Content } = await render(pub);
 const isSelf = (name: string) => site.selfNames.includes(name);
 
+const volIss = d.volume ? `${d.volume}${d.issue ? `(${d.issue})` : ''}` : '';
+const pagesDisp = d.pages ? d.pages.replace('-', '–') : '';
+const bib = [volIss, pagesDisp].filter(Boolean).join(', ');
+const bibPages = d.pages ? d.pages.replace('-', '--') : '';
+
 const key = (d.authors[0]?.split(' ').pop() ?? 'anon').toLowerCase().replace(/[^a-z]/g, '') + year;
 const bibtex = `@article{${key || 'pub' + year},
   title   = {${d.title}},
   author  = {${d.authors.join(' and ')}},
-  journal = {${d.venue}},
+  journal = {${d.venue}},${d.volume ? `\n  volume  = {${d.volume}},` : ''}${d.issue ? `\n  number  = {${d.issue}},` : ''}${bibPages ? `\n  pages   = {${bibPages}},` : ''}
   year    = {${year}},${d.doi ? `\n  doi     = {${d.doi}},` : ''}
 }`;
-const apa = `${d.authors.join(', ')} (${year}). ${d.title}. ${d.venue}.${d.doi ? ` https://doi.org/${d.doi}` : ''}`;
+const apa = `${d.authors.join(', ')} (${year}). ${d.title}. ${d.venue}${volIss ? `, ${volIss}` : ''}${pagesDisp ? `, ${pagesDisp}` : ''}.${d.doi ? ` https://doi.org/${d.doi}` : ''}`;
 ---
 
 <Base title={d.title} description={d.summary || d.abstract.slice(0, 160) || d.titleEn}>
@@ -37,7 +42,7 @@ const apa = `${d.authors.join(', ')} (${year}). ${d.title}. ${d.venue}.${d.doi ?
       ))}
     </p>
     <p class="count">
-      {year} · {d.venue}
+      {year} · {d.venue}{bib && `, ${bib}`}
       {d.note && <> · {d.note}</>}
       {d.correspondingAuthor && <> · * Corresponding author</>}
     </p>

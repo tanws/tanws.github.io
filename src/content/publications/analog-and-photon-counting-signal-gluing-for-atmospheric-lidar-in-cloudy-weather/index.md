@@ -4,6 +4,8 @@ authors: ["Junshuai Liu", "Pan Guo", "Wangshu Tan", "Siying Chen", "He Chen", "H
 date: "2025-06-01"
 venue: "Optics Communications"
 venueShort: "Optics Communications"
+volume: "583"
+pages: "131729"
 doi: "10.1016/j.optcom.2025.131729"
 category: "english"
 featured: false

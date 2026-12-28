@@ -4,6 +4,8 @@ authors: ["Jingjing Ren", "Wangshu Tan", "Xiaoqing Tian", "Zhaolong Wu", "Chengc
 date: "2021-12-10"
 venue: "Science of The Total Environment"
 venueShort: "Science of The Total Environment"
+volume: "799"
+pages: "149423"
 doi: "10.1016/j.scitotenv.2021.149423"
 abstract: ""
 summary: ""

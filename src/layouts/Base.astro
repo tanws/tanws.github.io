@@ -1,4 +1,9 @@
 ---
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource/noto-sans-sc/400.css';
+import '@fontsource/noto-sans-sc/500.css';
+import '@fontsource/noto-sans-sc/700.css';
 import '../styles/global.css';
 import { site } from '../data/site';
 import Header from '../components/Header.astro';
@@ -8,8 +13,9 @@ interface Props {
   title?: string;
   description?: string;
   math?: boolean;
+  fullWidth?: boolean;
 }
-const { title, description = site.description, math = false } = Astro.props;
+const { title, description = site.description, math = false, fullWidth = false } = Astro.props;
 const fullTitle = title ? `${title} | ${site.title}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const isHome = Astro.url.pathname === '/';
@@ -76,13 +82,16 @@ const jsonLd = {
     )}
     {math && <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />}
     <script is:inline>
-      const t = localStorage.getItem('theme');
-      if (t) document.documentElement.dataset.theme = t;
+      const t = localStorage.getItem('theme') || 'light';
+      document.documentElement.dataset.theme = t;
+      const l = localStorage.getItem('lang') || 'en';
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
     </script>
   </head>
   <body>
     <Header />
-    <main class="container">
+    <main class={fullWidth ? undefined : 'container'}>
       <slot />
     </main>
     <Footer />

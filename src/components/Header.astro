@@ -6,17 +6,42 @@ const isActive = (href: string) =>
 ---
 
 <header class="site-header">
-  <div class="container bar">
-    <a class="brand" href="/">{site.title}</a>
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <svg class="brand-glyph" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <path d="M1 11.5c3.2-2.2 5.4-2.2 7 0s3.8 2.2 7 0" />
+        <path d="M1 8c3.2-2.2 5.4-2.2 7 0s3.8 2.2 7 0" />
+        <path d="M1 4.5c3.2-2.2 5.4-2.2 7 0s3.8 2.2 7 0" />
+      </svg>
+      <span class="lang-en">{site.author.toUpperCase()}</span>
+      <span class="lang-zh">{site.nameZh}</span>
+    </a>
+
     <nav aria-label="Main">
       {
         site.nav.map((n) => (
           <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>
-            {n.label}
+            <span class="lang-en">{n.label}</span>
+            <span class="lang-zh">{n.labelZh}</span>
           </a>
         ))
       }
-      <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+
+      <div class="header-controls">
+        <button id="lang-toggle" type="button" aria-label="Switch language" title="Switch language (EN / 中)">
+          <span class="opt-en">EN</span><span class="opt-sep">/</span><span class="opt-zh">中</span>
+        </button>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+          <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
     </nav>
   </div>
 </header>
@@ -24,11 +49,16 @@ const isActive = (href: string) =>
 <script>
   document.getElementById('theme-toggle')?.addEventListener('click', () => {
     const root = document.documentElement;
-    const dark =
-      root.dataset.theme === 'dark' ||
-      (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
-    const next = dark ? 'light' : 'dark';
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     localStorage.setItem('theme', next);
+  });
+
+  document.getElementById('lang-toggle')?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const next = root.dataset.lang === 'zh' ? 'en' : 'zh';
+    root.dataset.lang = next;
+    root.lang = next === 'zh' ? 'zh-CN' : 'en';
+    localStorage.setItem('lang', next);
   });
 </script>

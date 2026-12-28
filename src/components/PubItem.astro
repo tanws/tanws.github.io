@@ -12,6 +12,9 @@ const year = d.date.getFullYear();
 const isSelf = (name: string) => site.selfNames.includes(name);
 const isFirst = d.authors.length > 0 && isSelf(d.authors[0]);
 const isLead = isFirst || d.correspondingAuthor;
+const volIss = d.volume ? `${d.volume}${d.issue ? `(${d.issue})` : ''}` : '';
+const pagesDisp = d.pages ? d.pages.replace('-', '–') : '';
+const bib = [volIss, pagesDisp].filter(Boolean).join(', ');
 const searchText = `${d.title} ${d.titleEn} ${d.authors.join(' ')} ${d.venue} ${year}`.toLowerCase();
 ---
 
@@ -35,7 +38,7 @@ const searchText = `${d.title} ${d.titleEn} ${d.authors.join(' ')} ${d.venue} ${
     ))}
   </p>
   <p class="meta">
-    ({year}). {d.venue && <em>{d.venueShort || d.venue}</em>}
+    ({year}). {d.venue && <em>{d.venueShort || d.venue}</em>}{bib && <span class="bib">, {bib}</span>}
     {d.note && <span class="badge muted">{d.note}</span>}
     {d.category === 'chinese' && <span class="badge">中文</span>}
     {d.correspondingAuthor && <span class="badge accent">Corr.</span>}

@@ -13,29 +13,50 @@ const countSub = pubs.filter((p) => p.data.category === 'submitted').length;
   <article class="cv">
     <div class="cv-top">
       <div>
-        <h1>{site.author} <span class="degree">{site.degree} · {site.nameZh}</span></h1>
-        <p class="muted" style="margin:0.2rem 0">
-          {site.role} · {site.organization.name} ({site.organization.nameZh}), {site.location}
+        <h1>
+          <span class="lang-en">{site.author} <span class="degree">{site.degree} · {site.nameZh}</span></span>
+          <span class="lang-zh">{site.nameZh} <span class="degree">{site.degreeZh} · {site.author}</span></span>
+        </h1>
+        <p class="muted" style="margin:0.25rem 0">
+          <span class="lang-en">{site.role} · {site.organization.name} ({site.organization.nameZh}), {site.location}</span>
+          <span class="lang-zh">{site.roleZh} · {site.organization.nameZh}，{site.locationZh}</span>
         </p>
-        <p class="muted" style="margin:0.2rem 0;font-size:0.9rem">
-          <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> · Last updated: {site.cvUpdated}
+        <p class="muted" style="margin:0.25rem 0;font-size:0.9rem">
+          <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> ·
+          <span class="lang-en"> Last updated: {site.cvUpdated}</span>
+          <span class="lang-zh"> 最后更新：{site.cvUpdated}</span>
         </p>
       </div>
       <div class="cv-actions no-print">
-        <a class="btn" href={site.cvPdf} download>Download PDF</a>
-        <button class="btn" type="button" onclick="window.print()">Print / PDF</button>
+        <a class="btn" href={site.cvPdf} download>
+          <span class="lang-en">Download PDF</span>
+          <span class="lang-zh">下载 PDF</span>
+        </a>
+        <button class="btn" type="button" onclick="window.print()">
+          <span class="lang-en">Print / PDF</span>
+          <span class="lang-zh">打印 / 导出 PDF</span>
+        </button>
       </div>
     </div>
 
     <section>
-      <h2>Work Experience</h2>
+      <h2>
+        <span class="lang-en">Work Experience</span>
+        <span class="lang-zh">工作经历</span>
+      </h2>
       <ul class="timeline">
         {site.experience.map((exp) => (
           <li>
             <span class="period">{exp.period}</span>
             <div>
-              <strong>{exp.title}</strong>
-              <div class="muted">{exp.organization} · {exp.location}</div>
+              <strong>
+                <span class="lang-en">{exp.title}</span>
+                <span class="lang-zh">{exp.titleZh}</span>
+              </strong>
+              <div class="muted">
+                <span class="lang-en">{exp.organization} · {exp.location}</span>
+                <span class="lang-zh">{exp.organizationZh} · {exp.locationZh}</span>
+              </div>
             </div>
           </li>
         ))}
@@ -43,17 +64,51 @@ const countSub = pubs.filter((p) => p.data.category === 'submitted').length;
     </section>
 
     <section>
-      <h2>Education</h2>
+      <h2>
+        <span class="lang-en">Education</span>
+        <span class="lang-zh">教育背景</span>
+      </h2>
       <ul class="timeline">
         {site.education.map((e) => (
           <li>
             <span class="period">{e.period}</span>
             <div>
-              <strong>{e.degree}</strong>
-              <div class="muted">{e.school}</div>
-              {e.minor && <div class="cv-detail">Minor: {e.minor}</div>}
-              {e.advisor && <div class="cv-detail">Research Advisor: {e.advisor}</div>}
-              {e.dissertation && <div class="cv-detail">Dissertation: <em>{e.dissertation}</em></div>}
+              <strong>
+                <span class="lang-en">{e.degree}</span>
+                <span class="lang-zh">{e.degreeZh}</span>
+              </strong>
+              <div class="muted">
+                <span class="lang-en">{e.school}</span>
+                <span class="lang-zh">{e.schoolZh}</span>
+              </div>
+              {e.minor && (
+                <div class="cv-detail">
+                  <span class="lang-en">Minor: {e.minor}</span>
+                  <span class="lang-zh">辅修方向：{e.minorZh}</span>
+                </div>
+              )}
+              {e.advisor && (
+                <div class="cv-detail">
+                  <span class="lang-en">Research Advisor: {e.advisor}</span>
+                  <span class="lang-zh">导师：{e.advisorZh}</span>
+                </div>
+              )}
+              {e.dissertation && (
+                <div class="cv-detail">
+                  <span class="lang-en">
+                    Dissertation: <em>{e.dissertation}</em>
+                    {e.dissertationZh && <><br />{e.dissertationZh}</>}
+                  </span>
+                  <span class="lang-zh">
+                    学位论文：《{e.dissertationZh}》
+                  </span>
+                  {e.dissertationPdf && (
+                    <span class="no-print">
+                      {' '}<a href={e.dissertationPdf} download="檀望舒_博士论文.pdf">[PDF]</a>
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
           </li>
         ))}
@@ -61,22 +116,42 @@ const countSub = pubs.filter((p) => p.data.category === 'submitted').length;
     </section>
 
     <section>
-      <h2>Research Interests</h2>
+      <h2>
+        <span class="lang-en">Research Interests</span>
+        <span class="lang-zh">研究兴趣</span>
+      </h2>
       <ul class="cv-bullets">
-        {site.interests.map((i) => <li>{i}</li>)}
+        {site.interests.map((item, i) => (
+          <li>
+            <span class="lang-en">{item}</span>
+            <span class="lang-zh">{site.interestsZh[i]}</span>
+          </li>
+        ))}
       </ul>
     </section>
 
     <section>
-      <h2>Publications</h2>
+      <h2>
+        <span class="lang-en">Publications</span>
+        <span class="lang-zh">学术论文</span>
+      </h2>
       <p>
-        {countEn} peer-reviewed English articles, {countZh} Chinese journal articles, and {countSub} submitted manuscript.
-        <a href="/publications/">Browse full list with search &amp; filters →</a>
+        <span class="lang-en">
+          {countEn} peer-reviewed English articles, {countZh} Chinese journal articles, and {countSub} submitted manuscript.{' '}
+          <a href="/publications/">Browse full list with search &amp; filters →</a>
+        </span>
+        <span class="lang-zh">
+          英文同行评议论文 {countEn} 篇、中文期刊论文 {countZh} 篇、在审手稿 {countSub} 篇。{' '}
+          <a href="/publications/">检索与筛选全部论文 →</a>
+        </span>
       </p>
     </section>
 
     <section>
-      <h2>Selected Conference Presentations</h2>
+      <h2>
+        <span class="lang-en">Selected Conference Presentations</span>
+        <span class="lang-zh">学术会议报告</span>
+      </h2>
       <ul class="timeline">
         {site.talks.map((t) => (
           <li>
@@ -91,15 +166,24 @@ const countSub = pubs.filter((p) => p.data.category === 'submitted').length;
     </section>
 
     <section>
-      <h2>Hosted Grants</h2>
+      <h2>
+        <span class="lang-en">Hosted Grants</span>
+        <span class="lang-zh">主持科研项目</span>
+      </h2>
       <ul class="timeline">
         {site.grants.map((g) => (
           <li>
             <span class="period">{g.period}</span>
             <div>
-              <strong>{g.title}</strong>
-              <div class="cv-detail">{g.titleZh}</div>
-              <div class="muted">{g.funder} · {g.grantNo} · {g.amount}</div>
+              <strong>
+                <span class="lang-en">{g.title}</span>
+                <span class="lang-zh">{g.titleZh}</span>
+              </strong>
+              <div class="cv-detail lang-en">{g.titleZh}</div>
+              <div class="muted">
+                <span class="lang-en">{g.funder} · {g.grantNo} · {g.amount}</span>
+                <span class="lang-zh">{g.funderZh} · {g.grantNo} · {g.amountZh}</span>
+              </div>
             </div>
           </li>
         ))}
@@ -107,15 +191,24 @@ const countSub = pubs.filter((p) => p.data.category === 'submitted').length;
     </section>
 
     <section>
-      <h2>Academic Awards</h2>
+      <h2>
+        <span class="lang-en">Academic Awards</span>
+        <span class="lang-zh">学术奖励</span>
+      </h2>
       <ul class="timeline">
         {site.awards.map((a) => (
           <li>
             <span class="period">{a.year}</span>
             <div>
-              <strong>{a.title}</strong>
-              <div class="cv-detail">{a.titleZh}</div>
-              <div class="muted">{a.organization}</div>
+              <strong>
+                <span class="lang-en">{a.title}</span>
+                <span class="lang-zh">{a.titleZh}</span>
+              </strong>
+              <div class="cv-detail lang-en">{a.titleZh}</div>
+              <div class="muted">
+                <span class="lang-en">{a.organization}</span>
+                <span class="lang-zh">{a.organizationZh}</span>
+              </div>
             </div>
           </li>
         ))}
@@ -123,16 +216,29 @@ const countSub = pubs.filter((p) => p.data.category === 'submitted').length;
     </section>
 
     <section>
-      <h2>Journal &amp; Society Roles</h2>
-      <h3>Peer Reviewer</h3>
+      <h2>
+        <span class="lang-en">Journal &amp; Society Roles</span>
+        <span class="lang-zh">期刊与学会服务</span>
+      </h2>
+      <h3>
+        <span class="lang-en">Peer Reviewer</span>
+        <span class="lang-zh">审稿期刊</span>
+      </h3>
       <p class="tag-cloud">
         {site.service.reviewer.map((j) => <span class="badge muted">{j}</span>)}
       </p>
-      <h3>Member</h3>
+      <h3>
+        <span class="lang-en">Member</span>
+        <span class="lang-zh">学会会员</span>
+      </h3>
       <ul class="cv-bullets">
-        {site.service.member.map((m) => <li>{m}</li>)}
+        {site.service.member.map((m, i) => (
+          <li>
+            <span class="lang-en">{m}</span>
+            <span class="lang-zh">{site.service.memberZh[i]}</span>
+          </li>
+        ))}
       </ul>
     </section>
   </article>
 </Base>
-

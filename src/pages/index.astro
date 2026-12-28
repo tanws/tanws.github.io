@@ -1,112 +1,560 @@
 ﻿---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PubItem from '../components/PubItem.astro';
+import SynopticField from '../components/SynopticField.astro';
 import { site } from '../data/site';
 
-const all = (await getCollection('publications')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const all = (await getCollection('publications')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
 const featured = all.filter((p) => p.data.featured);
-const recent = all.filter((p) => p.data.category === 'english').slice(0, 8);
-const c = site.contact;
+const recent = all.filter((p) => p.data.category === 'english').slice(0, 6);
+const countEn = all.filter((p) => p.data.category === 'english').length;
+const countZh = all.filter((p) => p.data.category === 'chinese').length;
+const countSub = all.filter((p) => p.data.category === 'submitted').length;
+
+const railSections = [
+  { id: 'experience', idx: '01', en: 'Experience', zh: '工作经历' },
+  { id: 'education', idx: '02', en: 'Education', zh: '教育背景' },
+  { id: 'interests', idx: '03', en: 'Interests', zh: '研究兴趣' },
+  { id: 'publications', idx: '04', en: 'Publications', zh: '学术论文' },
+  { id: 'grants', idx: '05', en: 'Grants', zh: '主持项目' },
+  { id: 'talks', idx: '06', en: 'Talks & Awards', zh: '报告与奖励' },
+  { id: 'service', idx: '07', en: 'Service', zh: '学术服务' },
+  { id: 'contact', idx: '08', en: 'Contact', zh: '联系方式' },
+];
 ---
 
-<Base>
-  <section class="profile" id="about">
-    <div class="side">
-      <img class="avatar" src="/avatar.jpg" alt={site.author} width="200" height="200" />
-      <h1>{site.author} <span class="degree">{site.degree}</span></h1>
-      <p class="name-zh">{site.nameZh}</p>
-      <p class="role">{site.role}</p>
-      <p class="role">
-        {site.organization.url ? (
-          <a href={site.organization.url}>{site.organization.name}</a>
-        ) : (
-          site.organization.name
-        )}
-      </p>
-      <p class="loc">{site.organization.nameZh}</p>
-      <p class="loc">{site.location}</p>
-      <div class="social">
-        {site.social.map((s) => <a href={s.url} rel="me noopener">{s.label}</a>)}
-      </div>
-    </div>
-    <div>
-      <h2 style="margin-top:0">Biography</h2>
-      {site.bio.map((p) => <p>{p}</p>)}
-      <div class="cols">
-        <div>
-          <h3>Research Interests</h3>
-          <ul>{site.interests.map((i) => <li>{i}</li>)}</ul>
+<Base fullWidth>
+  <!-- ================= FULL-BLEED SYNOPTIC HERO ================= -->
+  <section class="hero-band" id="about">
+    <SynopticField />
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="lang-en">WEATHER MODIFICATION · ATMOSPHERIC PHYSICS · LIDAR REMOTE SENSING</span>
+          <span class="lang-zh">人工影响天气 · 大气物理 · 激光雷达遥感</span>
         </div>
-        <div>
-          <h3>Education</h3>
-          <ul>
-            {site.education.map((e) => (
-              <li>
-                <strong>{e.degree}</strong>, {e.period}
-                <small>{e.school}</small>
-                {e.minor && <small>Minor: {e.minor}</small>}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section id="experience">
-    <h2>Experience</h2>
-    <ul class="timeline">
-      {site.experience.map((exp) => (
-        <li>
-          <span class="period">{exp.period}</span>
-          <div>
-            <strong>{exp.title}</strong>
-            <div class="muted">{exp.organization} · {exp.location}</div>
+        <h1 class="hero-name">
+          <span class="lang-en">{site.author}</span>
+          <span class="lang-zh">{site.nameZh}</span>
+        </h1>
+
+        <p class="hero-name-alt">
+          <span class="lang-en">{site.nameZh} · {site.degree}</span>
+          <span class="lang-zh">{site.author} · {site.degreeZh}</span>
+        </p>
+
+        <p class="hero-role">
+          <span class="lang-en">{site.role} <span>· {site.organization.name}</span></span>
+          <span class="lang-zh">{site.roleZh} <span>· {site.organization.nameZh}</span></span>
+        </p>
+
+        <div class="lang-en">
+          {site.bio.map((p) => <p class="hero-bio">{p}</p>)}
+        </div>
+        <div class="lang-zh">
+          {site.bioZh.map((p) => <p class="hero-bio">{p}</p>)}
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={site.cvPdf} download>
+            <span class="lang-en">Download CV (PDF)</span>
+            <span class="lang-zh">下载简历 PDF</span>
+          </a>
+          <a class="btn" href="/publications/">
+            <span class="lang-en">All {all.length} Publications →</span>
+            <span class="lang-zh">全部 {all.length} 篇论文 →</span>
+          </a>
+        </div>
+
+        <div class="hero-social" aria-label="Academic profiles">
+          {site.social.map((s) => (
+            <a href={s.url} rel="me noopener" target="_blank">{s.label}</a>
+          ))}
+        </div>
+      </div>
+
+      <aside class="portrait-frame" aria-label="Portrait">
+        <img
+          class="portrait-img"
+          src="/avatar.jpg"
+          alt={`${site.author} (${site.nameZh})`}
+          width="320"
+          height="400"
+        />
+        <div class="portrait-meta">
+          <div class="portrait-caption">
+            <span class="lang-en">CTO · 3D Space Software Co., Ltd.</span>
+            <span class="lang-zh">首席技术官 · 三维时空软件股份有限公司</span>
           </div>
-        </li>
-      ))}
-    </ul>
+          <div class="portrait-focus">
+            <span class="lang-en">Weather Modification Technologies, Algorithms &amp; Equipment R&amp;D</span>
+            <span class="lang-zh">人工影响天气技术、算法、装备研发</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="meta-strip">
+      <div class="meta-strip-inner">
+        <div class="meta-cell">
+          <span class="meta-k"><span class="lang-en">Current Role</span><span class="lang-zh">现任职务</span></span>
+          <span class="meta-v">
+            <span class="lang-en">{site.role}</span>
+            <span class="lang-zh">{site.roleZh}</span>
+          </span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-k"><span class="lang-en">Primary Focus</span><span class="lang-zh">当前重点</span></span>
+          <span class="meta-v">
+            <span class="lang-en">Weather Modification Technologies, Algorithms &amp; Equipment R&amp;D</span>
+            <span class="lang-zh">人工影响天气技术、算法、装备研发</span>
+          </span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-k"><span class="lang-en">Affiliation</span><span class="lang-zh">任职机构</span></span>
+          <span class="meta-v">
+            <span class="lang-en">{site.organization.name}</span>
+            <span class="lang-zh">{site.organization.nameZh}</span>
+          </span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-k"><span class="lang-en">Location</span><span class="lang-zh">所在地</span></span>
+          <span class="meta-v">
+            <span class="lang-en">{site.location}</span>
+            <span class="lang-zh">{site.locationZh}</span>
+          </span>
+        </div>
+      </div>
+    </div>
   </section>
 
-  {featured.length > 0 && (
-    <section id="featured">
-      <h2>Featured Publications</h2>
-      {featured.map((p) => <PubItem pub={p} showSummary />)}
-    </section>
-  )}
+  <!-- ================= TWO-COLUMN ARCHITECTURAL DOSSIER ================= -->
+  <div class="dossier">
+    <aside class="sounding-rail" aria-label="CV sections">
+      <div class="rail-head">
+        <span class="lang-en">Dossier Index</span>
+        <span class="lang-zh">履历目录</span>
+      </div>
+      <ul>
+        {railSections.map((s, i) => (
+          <li>
+            <a href={`#${s.id}`} class={i === 0 ? 'active' : undefined} data-rail={s.id}>
+              <span class="idx">{s.idx}</span>
+              <span class="lang-en">{s.en}</span>
+              <span class="lang-zh">{s.zh}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
 
-  <section id="recent">
-    <h2>Recent Publications</h2>
-    {recent.map((p) => <PubItem pub={p} />)}
-    <p class="more"><a class="btn" href="/publications/">All {all.length} publications →</a></p>
-  </section>
+    <div class="dossier-main">
+      <!-- 01 WORK EXPERIENCE -->
+      <section class="cv-section" id="experience">
+        <div class="sec-head">
+          <div class="sec-title-group">
+            <span class="sec-idx">01</span>
+            <h2>
+              <span class="lang-en">Work Experience</span>
+              <span class="lang-zh">工作经历</span>
+            </h2>
+          </div>
+        </div>
+        <ul class="entry-list">
+          {site.experience.map((exp, idx) => (
+            <li class="entry-row">
+              <span class="entry-period">{exp.period}</span>
+              <div>
+                <div class="entry-title">
+                  <span class="lang-en">{exp.title}</span>
+                  <span class="lang-zh">{exp.titleZh}</span>
+                  {idx === 0 && (
+                    <span class="current-badge">
+                      <span class="lang-en">Current</span>
+                      <span class="lang-zh">现任</span>
+                    </span>
+                  )}
+                </div>
+                <div class="entry-sub">
+                  <span class="lang-en">{exp.organization}</span>
+                  <span class="lang-zh">{exp.organizationZh}</span>
+                </div>
+                {idx === 0 && (
+                  <div class="entry-detail">
+                    <span class="lang-en">Weather modification technologies, algorithms, and equipment R&amp;D</span>
+                    <span class="lang-zh">人工影响天气技术、算法、装备研发</span>
+                  </div>
+                )}
+                <div class="entry-meta">
+                  <span class="lang-en">{exp.location}</span>
+                  <span class="lang-zh">{exp.locationZh}</span>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-  <section id="grants">
-    <h2>Grants &amp; Awards</h2>
-    <ul class="simple-list">
-      {site.grants.map((g) => (
-        <li>
-          <strong>{g.title}</strong>
-          <small class="muted">{g.funder} ({g.grantNo}) · {g.period} · {g.amount}</small>
-        </li>
-      ))}
-      {site.awards.map((a) => (
-        <li>
-          <strong>{a.title}</strong>
-          <small class="muted">{a.organization} · {a.year}</small>
-        </li>
-      ))}
-    </ul>
-    <p class="more"><a class="btn" href="/cv/">Full CV (talks, service &amp; more) →</a></p>
-  </section>
+      <!-- 02 EDUCATION -->
+      <section class="cv-section" id="education">
+        <div class="sec-head">
+          <div class="sec-title-group">
+            <span class="sec-idx">02</span>
+            <h2>
+              <span class="lang-en">Education</span>
+              <span class="lang-zh">教育背景</span>
+            </h2>
+          </div>
+        </div>
+        <ul class="entry-list">
+          {site.education.map((e) => (
+            <li class="entry-row">
+              <span class="entry-period">{e.period}</span>
+              <div>
+                <div class="entry-title">
+                  <span class="lang-en">{e.degree}</span>
+                  <span class="lang-zh">{e.degreeZh}</span>
+                </div>
+                <div class="entry-sub">
+                  <span class="lang-en">{e.school}</span>
+                  <span class="lang-zh">{e.schoolZh}</span>
+                </div>
+                {e.minor && (
+                  <div class="entry-detail">
+                    <span class="lang-en">Minor: {e.minor}</span>
+                    <span class="lang-zh">辅修：{e.minorZh}</span>
+                  </div>
+                )}
+                {e.advisor && (
+                  <div class="entry-detail">
+                    <span class="lang-en">Research Advisor: {e.advisor}</span>
+                    <span class="lang-zh">导师：{e.advisorZh}</span>
+                  </div>
+                )}
+                {e.dissertation && (
+                  <div class="entry-detail">
+                    <span class="lang-en">
+                      Dissertation: <em>{e.dissertation}</em>
+                      {e.dissertationZh && <><br /><span>{e.dissertationZh}</span></>}
+                    </span>
+                    <span class="lang-zh">
+                      学位论文：《{e.dissertationZh}》
+                    </span>
+                  </div>
+                )}
+                {e.dissertationPdf && (
+                  <div style="margin-top:0.55rem">
+                    <a class="btn btn-sm" href={e.dissertationPdf} download="檀望舒_博士论文.pdf">
+                      <span class="lang-en">Download Dissertation (PDF)</span>
+                      <span class="lang-zh">下载博士论文 (PDF)</span>
+                    </a>
+                  </div>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-  <section id="contact" class="contact">
-    <h2>Contact</h2>
-    <dl>
-      <dt>Email</dt><dd><a href={`mailto:${c.email}`}>{c.email}</a></dd>
-      <dt>Address</dt><dd>{c.address}{c.office && <><br />{c.office}</>}</dd>
-    </dl>
-  </section>
+      <!-- 03 RESEARCH INTERESTS -->
+      <section class="cv-section" id="interests">
+        <div class="sec-head">
+          <div class="sec-title-group">
+            <span class="sec-idx">03</span>
+            <h2>
+              <span class="lang-en">Research Interests</span>
+              <span class="lang-zh">研究兴趣</span>
+            </h2>
+          </div>
+        </div>
+        <ul class="interest-grid">
+          {site.interests.map((item, idx) => (
+            <li class={idx === 0 ? 'interest-primary' : undefined}>
+              <span class="i-num">{String(idx + 1).padStart(2, '0')}</span>
+              <span>
+                <span class="lang-en">{item}</span>
+                <span class="lang-zh">{site.interestsZh[idx]}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- 04 PUBLICATIONS -->
+      <section class="cv-section" id="publications">
+        <div class="sec-head">
+          <div class="sec-title-group">
+            <span class="sec-idx">04</span>
+            <h2>
+              <span class="lang-en">Publications</span>
+              <span class="lang-zh">学术论文</span>
+            </h2>
+          </div>
+          <a class="sec-link" href="/publications/">
+            <span class="lang-en">Full list ({all.length}) →</span>
+            <span class="lang-zh">全部论文 ({all.length}) →</span>
+          </a>
+        </div>
+
+        <div class="pub-stats-line">
+          <span>
+            <span class="lang-en">{countEn} peer-reviewed English · {countZh} Chinese journal · {countSub} submitted</span>
+            <span class="lang-zh">英文同行评议 {countEn} 篇 · 中文期刊 {countZh} 篇 · 在审手稿 {countSub} 篇</span>
+          </span>
+          <span>
+            <span class="lang-en">* Corresponding author</span>
+            <span class="lang-zh">* 通讯作者</span>
+          </span>
+        </div>
+
+        {featured.length > 0 && (
+          <>
+            <div class="sub-label">
+              <span class="lang-en">Featured</span>
+              <span class="lang-zh">精选论文</span>
+            </div>
+            <div class="feat-strip">
+              {featured.map((p) => (
+                <article class="feat-item">
+                  <a href={`/publications/${p.id}/`} class="feat-img-wrap" aria-label={p.data.title}>
+                    {p.data.image && (
+                      <Image src={p.data.image} alt={p.data.title} width={440} height={275} />
+                    )}
+                  </a>
+                  <div class="feat-venue">
+                    {p.data.venueShort || p.data.venue}
+                    {p.data.volume ? ` ${p.data.volume}${p.data.issue ? `(${p.data.issue})` : ''}` : ''}
+                    {p.data.pages ? `, ${p.data.pages.replace('-', '–')}` : ''}
+                    {' '}· {p.data.date.getFullYear()}
+                  </div>
+                  <div class="feat-title">
+                    <a href={`/publications/${p.id}/`}>{p.data.title}</a>
+                  </div>
+                  <div class="feat-links">
+                    <a href={`/publications/${p.id}/`}>Details</a>
+                    {p.data.pdf && <a href={p.data.pdf}>PDF</a>}
+                    {p.data.doi && <a href={`https://doi.org/${p.data.doi}`}>DOI</a>}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </>
+        )}
+
+        <div class="sub-label">
+          <span class="lang-en">Recent English Articles</span>
+          <span class="lang-zh">近期英文论文</span>
+        </div>
+        {recent.map((p) => <PubItem pub={p} />)}
+
+        <p class="more">
+          <a class="btn" href="/publications/">
+            <span class="lang-en">Browse all {all.length} publications with search &amp; filters →</span>
+            <span class="lang-zh">检索与筛选全部 {all.length} 篇论文 →</span>
+          </a>
+        </p>
+      </section>
+
+      <!-- 05 HOSTED GRANTS -->
+      <section class="cv-section" id="grants">
+        <div class="sec-head">
+          <div class="sec-title-group">
+            <span class="sec-idx">05</span>
+            <h2>
+              <span class="lang-en">Hosted Grants</span>
+              <span class="lang-zh">主持科研项目</span>
+            </h2>
+          </div>
+        </div>
+        <ul class="entry-list">
+          {site.grants.map((g) => (
+            <li class="entry-row">
+              <span class="entry-period">{g.period}</span>
+              <div>
+                <div class="entry-title">
+                  <span class="lang-en">{g.title}</span>
+                  <span class="lang-zh">{g.titleZh}</span>
+                </div>
+                <div class="entry-sub lang-en">{g.titleZh}</div>
+                <div class="entry-meta">
+                  <span class="lang-en">{g.funder} · {g.grantNo} · {g.amount}</span>
+                  <span class="lang-zh">{g.funderZh} · {g.grantNo} · {g.amountZh}</span>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- 06 CONFERENCE PRESENTATIONS & AWARDS -->
+      <section class="cv-section" id="talks">
+        <div class="sec-head">
+          <div class="sec-title-group">
+            <span class="sec-idx">06</span>
+            <h2>
+              <span class="lang-en">Conference Presentations &amp; Awards</span>
+              <span class="lang-zh">会议报告与学术奖励</span>
+            </h2>
+          </div>
+        </div>
+        <div class="sub-label" style="margin-top:0.85rem">
+          <span class="lang-en">Selected Conference Presentations</span>
+          <span class="lang-zh">学术会议报告</span>
+        </div>
+        <ul class="entry-list">
+          {site.talks.map((t) => (
+            <li class="entry-row">
+              <span class="entry-period">{t.date}</span>
+              <div>
+                <div class="entry-title">{t.title}</div>
+                <div class="entry-sub">{t.event}</div>
+                <div class="entry-meta">{t.location}</div>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div class="sub-label">
+          <span class="lang-en">Academic Awards</span>
+          <span class="lang-zh">学术奖励</span>
+        </div>
+        <ul class="entry-list">
+          {site.awards.map((a) => (
+            <li class="entry-row">
+              <span class="entry-period">{a.year}</span>
+              <div>
+                <div class="entry-title">
+                  <span class="lang-en">{a.title}</span>
+                  <span class="lang-zh">{a.titleZh}</span>
+                </div>
+                <div class="entry-sub lang-en">{a.titleZh}</div>
+                <div class="entry-meta">
+                  <span class="lang-en">{a.organization}</span>
+                  <span class="lang-zh">{a.organizationZh}</span>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- 07 JOURNAL & SOCIETY ROLES -->
+      <section class="cv-section" id="service">
+        <div class="sec-head">
+          <div class="sec-title-group">
+            <span class="sec-idx">07</span>
+            <h2>
+              <span class="lang-en">Journal &amp; Society Roles</span>
+              <span class="lang-zh">期刊与学会服务</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="sub-label" style="margin-top:0.85rem">
+          <span class="lang-en">Peer Reviewer</span>
+          <span class="lang-zh">审稿期刊</span>
+        </div>
+        <ul class="reviewer-grid">
+          {site.service.reviewer.map((j) => <li>{j}</li>)}
+        </ul>
+
+        <div class="sub-label">
+          <span class="lang-en">Society Member</span>
+          <span class="lang-zh">学会会员</span>
+        </div>
+        <ul class="plain-list">
+          {site.service.member.map((m, i) => (
+            <li>
+              <span class="lang-en">{m}</span>
+              <span class="lang-zh">{site.service.memberZh[i]}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- 08 CONTACT -->
+      <section class="cv-section" id="contact">
+        <div class="sec-head">
+          <div class="sec-title-group">
+            <span class="sec-idx">08</span>
+            <h2>
+              <span class="lang-en">Contact</span>
+              <span class="lang-zh">联系方式</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <span class="contact-k"><span class="lang-en">Email</span><span class="lang-zh">电子邮箱</span></span>
+          <div class="contact-v">
+            <a href={`mailto:${site.contact.email}`} class="mono">{site.contact.email}</a>
+            <button class="btn btn-sm" id="copy-email" type="button" data-email={site.contact.email}>
+              <span class="lang-en">Copy</span>
+              <span class="lang-zh">复制</span>
+            </button>
+            <span class="copy-hint" id="copy-hint" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <span class="contact-k"><span class="lang-en">Address</span><span class="lang-zh">通讯地址</span></span>
+          <div class="contact-v">
+            <span class="lang-en">{site.contact.address}</span>
+            <span class="lang-zh">{site.contact.addressZh}</span>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <span class="contact-k"><span class="lang-en">Curriculum Vitae</span><span class="lang-zh">个人简历</span></span>
+          <div class="contact-v">
+            <a class="btn btn-sm" href={site.cvPdf} download>PDF ({site.cvUpdated})</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
 </Base>
 
+<script>
+  // Sounding Rail Scroll-Spy
+  const railLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.sounding-rail a[data-rail]'));
+  const sectionEls = railLinks
+    .map((a) => document.getElementById(a.dataset.rail || ''))
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (sectionEls.length > 0) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) {
+          const id = visible[0].target.id;
+          railLinks.forEach((a) => a.classList.toggle('active', a.dataset.rail === id));
+        }
+      },
+      { rootMargin: '-20% 0px -65% 0px', threshold: [0, 0.2] }
+    );
+    sectionEls.forEach((el) => spy.observe(el));
+  }
+
+  // Copy Email
+  const copyBtn = document.getElementById('copy-email');
+  const copyHint = document.getElementById('copy-hint');
+  copyBtn?.addEventListener('click', async () => {
+    const email = copyBtn.getAttribute('data-email') || '';
+    const isZh = document.documentElement.dataset.lang === 'zh';
+    try {
+      await navigator.clipboard.writeText(email);
+      if (copyHint) {
+        copyHint.textContent = isZh ? '已复制' : 'Copied';
+        setTimeout(() => { copyHint.textContent = ''; }, 1800);
+      }
+    } catch {
+      if (copyHint) copyHint.textContent = email;
+    }
+  });
+</script>
