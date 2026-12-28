@@ -12,8 +12,9 @@ export default defineConfig({
   integrations: [mdx(), sitemap()],
   markdown: {
     // unified pipeline is used so that LaTeX math (remark-math + KaTeX) works in blog posts.
-    processor: unified(),
-    remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex],
+    processor: unified({
+      remarkPlugins: [remarkMath],
+      rehypePlugins: [rehypeKatex],
+    }),
   },
 });
