@@ -6,6 +6,10 @@ const granted = site.patents.granted;
 const examination = site.patents.examination;
 const total = granted.length + examination.length;
 const pdfCount = [...granted, ...examination].filter((p) => p.pdf).length;
+const isTop2Patent = (p: { inventors: string[] }) => {
+  const idx = p.inventors.findIndex((n) => site.selfNames.includes(n));
+  return idx >= 0 && idx < 2;
+};
 ---
 
 <Base
@@ -29,6 +33,11 @@ const pdfCount = [...granted, ...examination].filter((p) => p.pdf).length;
       <option value="granted">Granted ({granted.length}) / 已授权</option>
       <option value="examination">Substantive Exam &amp; Published ({examination.length}) / 实质审查与公开</option>
     </select>
+    <label class="chk">
+      <input id="plead" type="checkbox" />
+      <span class="lang-en">1st / 2nd inventor</span>
+      <span class="lang-zh">前二发明人</span>
+    </label>
   </div>
 
   <p class="count">
@@ -45,7 +54,7 @@ const pdfCount = [...granted, ...examination].filter((p) => p.pdf).length;
     {granted.map((p) => {
       const search = `${p.number} ${p.applicationNo} ${p.titleZh} ${p.titleEn} ${p.inventors.join(' ')} ${p.inventorsEn.join(' ')} ${p.applicantZh} ${p.applicantEn}`.toLowerCase();
       return (
-        <article class="pub" data-status="granted" data-search={search}>
+        <article class="pub" data-status="granted" data-lead={isTop2Patent(p) ? '1' : '0'} data-search={search}>
           <h3>
             <a href={`/patents/${p.number}/`}>
               <span class="lang-en">{p.titleEn}</span>
@@ -102,7 +111,7 @@ const pdfCount = [...granted, ...examination].filter((p) => p.pdf).length;
     {examination.map((p) => {
       const search = `${p.number} ${p.applicationNo} ${p.titleZh} ${p.titleEn} ${p.inventors.join(' ')} ${p.inventorsEn.join(' ')} ${p.applicantZh} ${p.applicantEn}`.toLowerCase();
       return (
-        <article class="pub" data-status="examination" data-search={search}>
+        <article class="pub" data-status="examination" data-lead={isTop2Patent(p) ? '1' : '0'} data-search={search}>
           <h3>
             <a href={`/patents/${p.number}/`}>
               <span class="lang-en">{p.titleEn}</span>
@@ -155,6 +164,7 @@ const pdfCount = [...granted, ...examination].filter((p) => p.pdf).length;
 <script>
   const q = document.getElementById('pq') as HTMLInputElement;
   const s = document.getElementById('pstatus') as HTMLSelectElement;
+  const lead = document.getElementById('plead') as HTMLInputElement;
   const n = document.getElementById('pn')!;
   function apply() {
     const term = q.value.trim().toLowerCase();
@@ -164,7 +174,8 @@ const pdfCount = [...granted, ...examination].filter((p) => p.pdf).length;
       g.querySelectorAll<HTMLElement>('.pub').forEach((el) => {
         const ok =
           (!term || (el.dataset.search || '').includes(term)) &&
-          (!s.value || el.dataset.status === s.value);
+          (!s.value || el.dataset.status === s.value) &&
+          (!lead.checked || el.dataset.lead === '1');
         el.hidden = !ok;
         if (ok) visible++;
       });
@@ -175,4 +186,5 @@ const pdfCount = [...granted, ...examination].filter((p) => p.pdf).length;
   }
   q.addEventListener('input', apply);
   s.addEventListener('change', apply);
+  lead.addEventListener('change', apply);
 </script>

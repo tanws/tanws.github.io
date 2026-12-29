@@ -10,10 +10,20 @@ const all = (await getCollection('publications')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
 const featured = all.filter((p) => p.data.featured);
-const recent = all.filter((p) => p.data.category === 'english').slice(0, 6);
+const isLeadPub = (p: (typeof all)[number]) =>
+  site.selfNames.includes(p.data.authors[0] ?? '') || p.data.correspondingAuthor;
+const representativePubs = all.filter(isLeadPub);
 const countEn = all.filter((p) => p.data.category === 'english').length;
 const countZh = all.filter((p) => p.data.category === 'chinese').length;
 const countSub = all.filter((p) => p.data.category === 'submitted').length;
+
+const isTop2Patent = (p: { inventors: string[] }) => {
+  const idx = p.inventors.findIndex((n) => site.selfNames.includes(n));
+  return idx >= 0 && idx < 2;
+};
+const repGranted = site.patents.granted.filter(isTop2Patent);
+const repExam = site.patents.examination.filter(isTop2Patent);
+const totalPatents = site.patents.granted.length + site.patents.examination.length;
 
 const railSections = [
   { id: 'experience', idx: '01', en: 'Experience', zh: '工作经历' },
@@ -348,10 +358,10 @@ const railSections = [
         )}
 
         <div class="sub-label">
-          <span class="lang-en">Recent English Articles</span>
-          <span class="lang-zh">近期英文论文</span>
+          <span class="lang-en">Representative Publications · First / Corresponding Author ({representativePubs.length})</span>
+          <span class="lang-zh">代表性论文 · 第一 / 通讯作者（{representativePubs.length} 篇）</span>
         </div>
-        {recent.map((p) => <PubItem pub={p} />)}
+        {representativePubs.map((p) => <PubItem pub={p} />)}
 
         <p class="more">
           <a class="btn" href="/publications/">
@@ -393,11 +403,11 @@ const railSections = [
         </div>
 
         <div class="sub-label">
-          <span class="lang-en">Granted Patents</span>
-          <span class="lang-zh">已授权专利</span>
+          <span class="lang-en">Granted · 1st / 2nd Inventor ({repGranted.length})</span>
+          <span class="lang-zh">已授权 · 前二发明人（{repGranted.length} 项）</span>
         </div>
         <ul class="entry-list">
-          {site.patents.granted.map((p) => (
+          {repGranted.map((p) => (
             <li class="entry-row">
               <span class="entry-period">
                 {p.date}
@@ -455,11 +465,11 @@ const railSections = [
         </ul>
 
         <div class="sub-label">
-          <span class="lang-en">Under Substantive Examination / Published</span>
-          <span class="lang-zh">实质审查阶段 / 已公开</span>
+          <span class="lang-en">Substantive Exam / Published · 1st / 2nd Inventor ({repExam.length})</span>
+          <span class="lang-zh">实质审查 / 已公开 · 前二发明人（{repExam.length} 项）</span>
         </div>
         <ul class="entry-list">
-          {site.patents.examination.map((p) => (
+          {repExam.map((p) => (
             <li class="entry-row">
               <span class="entry-period">
                 {p.date}
@@ -515,6 +525,13 @@ const railSections = [
             </li>
           ))}
         </ul>
+
+        <p class="more">
+          <a class="btn" href="/patents/">
+            <span class="lang-en">Browse all {totalPatents} patents with search &amp; filters →</span>
+            <span class="lang-zh">检索与筛选全部 {totalPatents} 项专利 →</span>
+          </a>
+        </p>
       </section>
 
       <!-- 06 HOSTED GRANTS -->

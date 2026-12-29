@@ -3,10 +3,24 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 
-const pubs = await getCollection('publications');
+const pubs = (await getCollection('publications')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
 const countEn = pubs.filter((p) => p.data.category === 'english').length;
 const countZh = pubs.filter((p) => p.data.category === 'chinese').length;
 const countSub = pubs.filter((p) => p.data.category === 'submitted').length;
+
+const isLeadPub = (p: (typeof pubs)[number]) =>
+  site.selfNames.includes(p.data.authors[0] ?? '') || p.data.correspondingAuthor;
+const repPubs = pubs.filter(isLeadPub);
+
+const isTop2Patent = (p: { inventors: string[] }) => {
+  const idx = p.inventors.findIndex((n) => site.selfNames.includes(n));
+  return idx >= 0 && idx < 2;
+};
+const repGranted = site.patents.granted.filter(isTop2Patent);
+const repExam = site.patents.examination.filter(isTop2Patent);
+const totalPatents = site.patents.granted.length + site.patents.examination.length;
 ---
 
 <Base title="Curriculum Vitae" description={`檀望舒（${site.author}）个人简历：三维时空软件股份有限公司首席技术官、北京大学大气物理学与大气环境博士，人工影响天气技术、算法、装备研发。Curriculum Vitae of ${site.author}.`}>
@@ -145,6 +159,63 @@ const countSub = pubs.filter((p) => p.data.category === 'submitted').length;
           <a href="/publications/">检索与筛选全部论文 →</a>
         </span>
       </p>
+      <h3>
+        <span class="lang-en">Representative Publications — First / Corresponding Author ({repPubs.length})</span>
+        <span class="lang-zh">代表性论文（第一 / 通讯作者 · {repPubs.length} 篇）</span>
+      </h3>
+      <ul class="timeline">
+        {repPubs.map((p) => {
+          const d = p.data;
+          const volIss = d.volume ? `${d.volume}${d.issue ? `(${d.issue})` : ''}` : '';
+          const pagesDisp = d.pages ? d.pages.replace('-', '–') : '';
+          const bib = [volIss, pagesDisp].filter(Boolean).join(', ');
+          return (
+            <li>
+              <span class="period">{d.date.getFullYear()}</span>
+              <div>
+                <strong>
+                  <a href={`/publications/${p.id}/`} style="color:inherit">
+                    {d.category === 'chinese' && d.titleEn ? (
+                      <>
+                        <span class="lang-en">{d.titleEn}</span>
+                        <span class="lang-zh">{d.title}</span>
+                      </>
+                    ) : (
+                      d.title
+                    )}
+                  </a>
+                </strong>
+                {d.pdf && (
+                  <span class="no-print">
+                    {' '}<a href={d.pdf}>[PDF]</a>
+                  </span>
+                )}
+                {d.category === 'chinese' && d.titleEn && (
+                  <div class="cv-detail lang-en">{d.title}</div>
+                )}
+                <div class="cv-detail">
+                  {d.authors.map((a, i) => (
+                    <>
+                      {site.selfNames.includes(a) ? <strong>{a}{d.correspondingAuthor ? '*' : ''}</strong> : a}
+                      {i < d.authors.length - 1 ? ', ' : ''}
+                    </>
+                  ))}
+                </div>
+                <div class="muted">
+                  <em>{d.venueShort || d.venue}</em>{bib && `, ${bib}`}
+                  {d.correspondingAuthor && (
+                    <>
+                      {' · '}
+                      <span class="lang-en">* Corresponding author</span>
+                      <span class="lang-zh">* 通讯作者</span>
+                    </>
+                  )}
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
     </section>
 
     <section>
@@ -152,12 +223,22 @@ const countSub = pubs.filter((p) => p.data.category === 'submitted').length;
         <span class="lang-en">Patents</span>
         <span class="lang-zh">发明专利</span>
       </h2>
+      <p>
+        <span class="lang-en">
+          {site.patents.granted.length} granted invention patents and {site.patents.examination.length} under substantive examination / published.{' '}
+          <a href="/patents/">Browse full list ({totalPatents}) →</a>
+        </span>
+        <span class="lang-zh">
+          已授权发明专利 {site.patents.granted.length} 项、实质审查 / 已公开 {site.patents.examination.length} 项。{' '}
+          <a href="/patents/">检索与筛选全部 {totalPatents} 项专利 →</a>
+        </span>
+      </p>
       <h3>
-        <span class="lang-en">Granted Patents ({site.patents.granted.length})</span>
-        <span class="lang-zh">已授权专利（{site.patents.granted.length} 项）</span>
+        <span class="lang-en">Representative Granted Patents — 1st / 2nd Inventor ({repGranted.length})</span>
+        <span class="lang-zh">代表性已授权专利（前二发明人 · {repGranted.length} 项）</span>
       </h3>
       <ul class="timeline">
-        {site.patents.granted.map((p) => (
+        {repGranted.map((p) => (
           <li>
             <span class="period">
               {p.date}
@@ -205,11 +286,11 @@ const countSub = pubs.filter((p) => p.data.category === 'submitted').length;
       </ul>
 
       <h3>
-        <span class="lang-en">Under Substantive Examination / Published ({site.patents.examination.length})</span>
-        <span class="lang-zh">实质审查阶段 / 已公开（{site.patents.examination.length} 项）</span>
+        <span class="lang-en">Representative Exam / Published Patents — 1st / 2nd Inventor ({repExam.length})</span>
+        <span class="lang-zh">代表性实审 / 已公开专利（前二发明人 · {repExam.length} 项）</span>
       </h3>
       <ul class="timeline">
-        {site.patents.examination.map((p) => (
+        {repExam.map((p) => (
           <li>
             <span class="period">
               {p.date}
