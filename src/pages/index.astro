@@ -20,10 +20,11 @@ const railSections = [
   { id: 'education', idx: '02', en: 'Education', zh: '教育背景' },
   { id: 'interests', idx: '03', en: 'Interests', zh: '研究兴趣' },
   { id: 'publications', idx: '04', en: 'Publications', zh: '学术论文' },
-  { id: 'grants', idx: '05', en: 'Grants', zh: '主持项目' },
-  { id: 'talks', idx: '06', en: 'Talks & Awards', zh: '报告与奖励' },
-  { id: 'service', idx: '07', en: 'Service', zh: '学术服务' },
-  { id: 'contact', idx: '08', en: 'Contact', zh: '联系方式' },
+  { id: 'patents', idx: '05', en: 'Patents', zh: '发明专利' },
+  { id: 'grants', idx: '06', en: 'Grants', zh: '主持项目' },
+  { id: 'talks', idx: '07', en: 'Talks & Awards', zh: '报告与奖励' },
+  { id: 'service', idx: '08', en: 'Service', zh: '学术服务' },
+  { id: 'contact', idx: '09', en: 'Contact', zh: '联系方式' },
 ];
 ---
 
@@ -360,11 +361,141 @@ const railSections = [
         </p>
       </section>
 
-      <!-- 05 HOSTED GRANTS -->
-      <section class="cv-section" id="grants">
+      <!-- 05 PATENTS -->
+      <section class="cv-section" id="patents">
         <div class="sec-head">
           <div class="sec-title-group">
             <span class="sec-idx">05</span>
+            <h2>
+              <span class="lang-en">Patents</span>
+              <span class="lang-zh">发明专利</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="pub-stats-line">
+          <span>
+            <span class="lang-en">
+              {site.patents.granted.length} granted · {site.patents.examination.length} under substantive examination / published
+            </span>
+            <span class="lang-zh">
+              已授权 {site.patents.granted.length} 项 · 实质审查 / 公开 {site.patents.examination.length} 项
+            </span>
+          </span>
+          <span>
+            <span class="lang-en">Chinese Invention Patents</span>
+            <span class="lang-zh">发明人含「檀望舒」</span>
+          </span>
+        </div>
+
+        <div class="sub-label">
+          <span class="lang-en">Granted Patents</span>
+          <span class="lang-zh">已授权专利</span>
+        </div>
+        <ul class="entry-list">
+          {site.patents.granted.map((p) => (
+            <li class="entry-row">
+              <span class="entry-period">
+                {p.date}
+                <br />
+                <a href={`https://patents.google.com/patent/${p.number}/zh`} target="_blank" rel="noopener">
+                  {p.number}
+                </a>
+              </span>
+              <div>
+                <div class="entry-title">
+                  <span class="lang-en">{p.titleEn}</span>
+                  <span class="lang-zh">{p.titleZh}</span>{' '}
+                  <span class="badge accent">
+                    <span class="lang-en">Granted</span>
+                    <span class="lang-zh">已授权</span>
+                  </span>
+                </div>
+                <div class="entry-sub lang-en">{p.titleZh}</div>
+                <div class="entry-detail">
+                  <span class="lang-en">
+                    {p.inventorsEn.map((name, i) => (
+                      <>
+                        {site.selfNames.includes(name) ? <strong>{name}</strong> : name}
+                        {i < p.inventorsEn.length - 1 ? ', ' : ''}
+                      </>
+                    ))}
+                  </span>
+                  <span class="lang-zh">
+                    {p.inventors.map((name, i) => (
+                      <>
+                        {site.selfNames.includes(name) ? <strong>{name}</strong> : name}
+                        {i < p.inventors.length - 1 ? '、' : ''}
+                      </>
+                    ))}
+                  </span>
+                </div>
+                <div class="entry-meta">
+                  <span class="lang-en">{p.applicantEn}</span>
+                  <span class="lang-zh">{p.applicantZh}</span>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div class="sub-label">
+          <span class="lang-en">Under Substantive Examination / Published</span>
+          <span class="lang-zh">实质审查阶段 / 已公开</span>
+        </div>
+        <ul class="entry-list">
+          {site.patents.examination.map((p) => (
+            <li class="entry-row">
+              <span class="entry-period">
+                {p.date}
+                <br />
+                <a href={`https://patents.google.com/patent/${p.number}/zh`} target="_blank" rel="noopener">
+                  {p.number}
+                </a>
+              </span>
+              <div>
+                <div class="entry-title">
+                  <span class="lang-en">{p.titleEn}</span>
+                  <span class="lang-zh">{p.titleZh}</span>{' '}
+                  <span class="badge muted">
+                    <span class="lang-en">{p.stage === 'published' ? 'Published' : 'Substantive Exam'}</span>
+                    <span class="lang-zh">{p.stage === 'published' ? '已公开' : '实质审查'}</span>
+                  </span>
+                </div>
+                <div class="entry-sub lang-en">{p.titleZh}</div>
+                <div class="entry-detail">
+                  <span class="lang-en">
+                    {p.inventorsEn.map((name, i) => (
+                      <>
+                        {site.selfNames.includes(name) ? <strong>{name}</strong> : name}
+                        {i < p.inventorsEn.length - 1 ? ', ' : ''}
+                      </>
+                    ))}
+                  </span>
+                  <span class="lang-zh">
+                    {p.inventors.map((name, i) => (
+                      <>
+                        {site.selfNames.includes(name) ? <strong>{name}</strong> : name}
+                        {i < p.inventors.length - 1 ? '、' : ''}
+                      </>
+                    ))}
+                  </span>
+                </div>
+                <div class="entry-meta">
+                  <span class="lang-en">{p.applicantEn}</span>
+                  <span class="lang-zh">{p.applicantZh}</span>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- 06 HOSTED GRANTS -->
+      <section class="cv-section" id="grants">
+        <div class="sec-head">
+          <div class="sec-title-group">
+            <span class="sec-idx">06</span>
             <h2>
               <span class="lang-en">Hosted Grants</span>
               <span class="lang-zh">主持科研项目</span>
@@ -391,11 +522,11 @@ const railSections = [
         </ul>
       </section>
 
-      <!-- 06 CONFERENCE PRESENTATIONS & AWARDS -->
+      <!-- 07 CONFERENCE PRESENTATIONS & AWARDS -->
       <section class="cv-section" id="talks">
         <div class="sec-head">
           <div class="sec-title-group">
-            <span class="sec-idx">06</span>
+            <span class="sec-idx">07</span>
             <h2>
               <span class="lang-en">Conference Presentations &amp; Awards</span>
               <span class="lang-zh">会议报告与学术奖励</span>
@@ -443,11 +574,11 @@ const railSections = [
         </ul>
       </section>
 
-      <!-- 07 JOURNAL & SOCIETY ROLES -->
+      <!-- 08 JOURNAL & SOCIETY ROLES -->
       <section class="cv-section" id="service">
         <div class="sec-head">
           <div class="sec-title-group">
-            <span class="sec-idx">07</span>
+            <span class="sec-idx">08</span>
             <h2>
               <span class="lang-en">Journal &amp; Society Roles</span>
               <span class="lang-zh">期刊与学会服务</span>
@@ -477,11 +608,11 @@ const railSections = [
         </ul>
       </section>
 
-      <!-- 08 CONTACT -->
+      <!-- 09 CONTACT -->
       <section class="cv-section" id="contact">
         <div class="sec-head">
           <div class="sec-title-group">
-            <span class="sec-idx">08</span>
+            <span class="sec-idx">09</span>
             <h2>
               <span class="lang-en">Contact</span>
               <span class="lang-zh">联系方式</span>

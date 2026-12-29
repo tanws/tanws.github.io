@@ -149,6 +149,110 @@ const countSub = pubs.filter((p) => p.data.category === 'submitted').length;
 
     <section>
       <h2>
+        <span class="lang-en">Patents</span>
+        <span class="lang-zh">发明专利</span>
+      </h2>
+      <h3>
+        <span class="lang-en">Granted Patents ({site.patents.granted.length})</span>
+        <span class="lang-zh">已授权专利（{site.patents.granted.length} 项）</span>
+      </h3>
+      <ul class="timeline">
+        {site.patents.granted.map((p) => (
+          <li>
+            <span class="period">
+              {p.date}
+              <br />
+              <a href={`https://patents.google.com/patent/${p.number}/zh`} target="_blank" rel="noopener">
+                {p.number}
+              </a>
+            </span>
+            <div>
+              <strong>
+                <span class="lang-en">{p.titleEn}</span>
+                <span class="lang-zh">{p.titleZh}</span>
+              </strong>
+              <div class="cv-detail lang-en">{p.titleZh}</div>
+              <div class="cv-detail">
+                <span class="lang-en">
+                  {p.inventorsEn.map((name, i) => (
+                    <>
+                      {site.selfNames.includes(name) ? <strong>{name}</strong> : name}
+                      {i < p.inventorsEn.length - 1 ? ', ' : ''}
+                    </>
+                  ))}
+                </span>
+                <span class="lang-zh">
+                  {p.inventors.map((name, i) => (
+                    <>
+                      {site.selfNames.includes(name) ? <strong>{name}</strong> : name}
+                      {i < p.inventors.length - 1 ? '、' : ''}
+                    </>
+                  ))}
+                </span>
+              </div>
+              <div class="muted">
+                <span class="lang-en">{p.applicantEn}</span>
+                <span class="lang-zh">{p.applicantZh}</span>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <h3>
+        <span class="lang-en">Under Substantive Examination / Published ({site.patents.examination.length})</span>
+        <span class="lang-zh">实质审查阶段 / 已公开（{site.patents.examination.length} 项）</span>
+      </h3>
+      <ul class="timeline">
+        {site.patents.examination.map((p) => (
+          <li>
+            <span class="period">
+              {p.date}
+              <br />
+              <a href={`https://patents.google.com/patent/${p.number}/zh`} target="_blank" rel="noopener">
+                {p.number}
+              </a>
+            </span>
+            <div>
+              <strong>
+                <span class="lang-en">{p.titleEn}</span>
+                <span class="lang-zh">{p.titleZh}</span>
+              </strong>{' '}
+              <span class="badge muted">
+                <span class="lang-en">{p.stage === 'published' ? 'Published' : 'Substantive Exam'}</span>
+                <span class="lang-zh">{p.stage === 'published' ? '已公开' : '实质审查'}</span>
+              </span>
+              <div class="cv-detail lang-en">{p.titleZh}</div>
+              <div class="cv-detail">
+                <span class="lang-en">
+                  {p.inventorsEn.map((name, i) => (
+                    <>
+                      {site.selfNames.includes(name) ? <strong>{name}</strong> : name}
+                      {i < p.inventorsEn.length - 1 ? ', ' : ''}
+                    </>
+                  ))}
+                </span>
+                <span class="lang-zh">
+                  {p.inventors.map((name, i) => (
+                    <>
+                      {site.selfNames.includes(name) ? <strong>{name}</strong> : name}
+                      {i < p.inventors.length - 1 ? '、' : ''}
+                    </>
+                  ))}
+                </span>
+              </div>
+              <div class="muted">
+                <span class="lang-en">{p.applicantEn}</span>
+                <span class="lang-zh">{p.applicantZh}</span>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2>
         <span class="lang-en">Selected Conference Presentations</span>
         <span class="lang-zh">学术会议报告</span>
       </h2>
