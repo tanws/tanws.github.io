@@ -549,7 +549,7 @@ export const site = {
   },
   cv: '/cv/',
   cvPdf: '/files/CV-Wangshu-Tan.pdf',
-  cvUpdated: '2025-10-20',
+  cvUpdated: '2026-12-29',
   // Names bolded in author lists.
   selfNames: ['Wangshu Tan', '檀望舒'],
   social: [
