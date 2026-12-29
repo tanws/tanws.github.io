@@ -26,3 +26,42 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+      - name: Notify search engines (IndexNow & Baidu)
+        continue-on-error: true
+        env:
+          BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
+        run: |
+          sleep 10
+          curl -fsSL https://tanwangshu.com/urls.txt -o /tmp/urls.txt || exit 0
+          echo "Loaded $(wc -l < /tmp/urls.txt) URLs"
+
+          # IndexNow (Bing, Yandex, Naver, Seznam)
+          python3 - <<'PY'
+          import json, urllib.request
+          with open('/tmp/urls.txt', encoding='utf-8') as f:
+              urls = [line.strip() for line in f if line.strip()]
+          payload = json.dumps({
+              "host": "tanwangshu.com",
+              "key": "7c4e9f2a8b1d4e60a3f5c9b2e1d84a63",
+              "keyLocation": "https://tanwangshu.com/7c4e9f2a8b1d4e60a3f5c9b2e1d84a63.txt",
+              "urlList": urls,
+          }).encode('utf-8')
+          req = urllib.request.Request(
+              "https://api.indexnow.org/IndexNow",
+              data=payload,
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              print("IndexNow HTTP:", resp.status)
+          PY
+
+          # Baidu Link Push (add BAIDU_PUSH_TOKEN in GitHub repo Secrets to enable)
+          if [ -n "$BAIDU_PUSH_TOKEN" ]; then
+            echo "Pushing URLs to Baidu..."
+            curl -sS -H 'Content-Type:text/plain' --data-binary @/tmp/urls.txt \
+              "http://data.zz.baidu.com/urls?site=https://tanwangshu.com&token=${BAIDU_PUSH_TOKEN}"
+            echo ""
+          else
+            echo "BAIDU_PUSH_TOKEN secret not set; skipping Baidu push."
+          fi

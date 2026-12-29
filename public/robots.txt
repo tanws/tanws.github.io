@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://tanwangshu.com/sitemap-index.xml
+Sitemap: https://tanwangshu.com/sitemap-0.xml

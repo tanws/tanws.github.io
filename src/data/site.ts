@@ -2,9 +2,9 @@
 export const site = {
   title: 'Wangshu Tan (檀望舒)',
   description:
-    'Homepage of Wangshu Tan (檀望舒), Chief Technology Officer at 3D Space Software Co., Ltd. (三维时空软件股份有限公司), Fuzhou, China. Research in lidar remote sensing, aerosols, clouds, and weather modification.',
+    '檀望舒（Wangshu Tan），北京大学大气物理学与大气环境博士，现任三维时空软件股份有限公司首席技术官（CTO），专注于人工影响天气技术、算法、装备研发与大气激光雷达遥感。Official homepage of Wangshu Tan (Ph.D.), CTO at 3D Space Software Co., Ltd., Fuzhou, China.',
   keywords:
-    'Wangshu Tan, 檀望舒, 3D Space Software, 三维时空软件股份有限公司, lidar remote sensing, 激光雷达, atmospheric physics, 大气物理, 北京大学, 北京理工大学, aerosols, clouds, weather modification, 人工影响天气',
+    '檀望舒, 檀望舒 博士, 檀望舒 个人主页, Wangshu Tan, 三维时空软件股份有限公司, 3D Space Software, 人工影响天气, 人工影响天气技术, 人工影响天气装备研发, 激光雷达, lidar remote sensing, 大气物理, atmospheric physics, 北京大学, 北京理工大学, aerosols, clouds, weather modification',
   url: 'https://tanwangshu.com',
   author: 'Wangshu Tan',
   nameZh: '檀望舒',

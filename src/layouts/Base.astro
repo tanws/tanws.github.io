@@ -20,40 +20,58 @@ const fullTitle = title ? `${title} | ${site.title}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const isHome = Astro.url.pathname === '/';
 
+const baiduVerify = import.meta.env.PUBLIC_BAIDU_VERIFICATION;
+const bingVerify = import.meta.env.PUBLIC_BING_VERIFICATION;
+const googleVerify = import.meta.env.PUBLIC_GOOGLE_VERIFICATION;
+
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: site.author,
-  alternateName: [site.nameZh, 'W. S. Tan', 'Tan, Wangshu'],
-  jobTitle: site.role,
-  url: site.url,
-  image: new URL('/avatar.jpg', Astro.site).toString(),
-  email: `mailto:${site.contact.email}`,
-  worksFor: {
-    '@type': 'Organization',
-    name: site.organization.name,
-    alternateName: site.organization.nameZh,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Fuzhou',
-      postalCode: '350108',
-      addressCountry: 'CN',
-    },
-  },
-  alumniOf: [
+  '@graph': [
     {
-      '@type': 'CollegeOrUniversity',
-      name: 'Peking University',
-      alternateName: '北京大学',
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: site.url,
+      name: site.title,
+      alternateName: '檀望舒个人主页',
+      inLanguage: ['zh-CN', 'en'],
     },
     {
-      '@type': 'CollegeOrUniversity',
-      name: 'Beijing Institute of Technology',
-      alternateName: '北京理工大学',
+      '@type': 'Person',
+      '@id': `${site.url}/#person`,
+      name: site.author,
+      alternateName: [site.nameZh, 'W. S. Tan', 'Tan, Wangshu', '檀望舒博士'],
+      description: site.description,
+      jobTitle: site.role,
+      url: site.url,
+      image: new URL('/avatar.jpg', Astro.site).toString(),
+      email: `mailto:${site.contact.email}`,
+      worksFor: {
+        '@type': 'Organization',
+        name: site.organization.name,
+        alternateName: site.organization.nameZh,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Fuzhou',
+          postalCode: '350108',
+          addressCountry: 'CN',
+        },
+      },
+      alumniOf: [
+        {
+          '@type': 'CollegeOrUniversity',
+          name: 'Peking University',
+          alternateName: '北京大学',
+        },
+        {
+          '@type': 'CollegeOrUniversity',
+          name: 'Beijing Institute of Technology',
+          alternateName: '北京理工大学',
+        },
+      ],
+      knowsAbout: [...site.interestsZh, ...site.interests],
+      sameAs: site.social.map((s) => s.url),
     },
   ],
-  knowsAbout: site.interests,
-  sameAs: site.social.map((s) => s.url),
 };
 ---
 
@@ -66,17 +84,26 @@ const jsonLd = {
     <meta name="description" content={description} />
     <meta name="keywords" content={site.keywords} />
     <meta name="author" content={`${site.author} (${site.nameZh})`} />
+    <meta name="robots" content="index, follow" />
+    <meta name="applicable-device" content="pc,mobile" />
+    {baiduVerify && <meta name="baidu-site-verification" content={baiduVerify} />}
+    {bingVerify && <meta name="msvalidate.01" content={bingVerify} />}
+    {googleVerify && <meta name="google-site-verification" content={googleVerify} />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:site_name" content={site.title} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:type" content={isHome ? 'profile' : 'website'} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="zh_CN" />
     <meta property="og:image" content={new URL('/share.jpg', Astro.site)} />
     <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL('/share.jpg', Astro.site)} />
     {isHome && (
       <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     )}
@@ -84,7 +111,8 @@ const jsonLd = {
     <script is:inline>
       const t = localStorage.getItem('theme') || 'light';
       document.documentElement.dataset.theme = t;
-      const l = localStorage.getItem('lang') || 'en';
+      const savedLang = localStorage.getItem('lang');
+      const l = savedLang || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
       document.documentElement.dataset.lang = l;
       document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
     </script>
