@@ -371,6 +371,10 @@ const railSections = [
               <span class="lang-zh">发明专利</span>
             </h2>
           </div>
+          <a class="sec-link" href="/patents/">
+            <span class="lang-en">All {site.patents.granted.length + site.patents.examination.length} patents →</span>
+            <span class="lang-zh">全部专利 ({site.patents.granted.length + site.patents.examination.length}) →</span>
+          </a>
         </div>
 
         <div class="pub-stats-line">
@@ -398,14 +402,14 @@ const railSections = [
               <span class="entry-period">
                 {p.date}
                 <br />
-                <a href={`https://patents.google.com/patent/${p.number}/zh`} target="_blank" rel="noopener">
-                  {p.number}
-                </a>
+                <a href={`/patents/${p.number}/`}>{p.number}</a>
               </span>
               <div>
                 <div class="entry-title">
-                  <span class="lang-en">{p.titleEn}</span>
-                  <span class="lang-zh">{p.titleZh}</span>{' '}
+                  <a href={`/patents/${p.number}/`} style="color:inherit">
+                    <span class="lang-en">{p.titleEn}</span>
+                    <span class="lang-zh">{p.titleZh}</span>
+                  </a>{' '}
                   <span class="badge accent">
                     <span class="lang-en">Granted</span>
                     <span class="lang-zh">已授权</span>
@@ -433,6 +437,17 @@ const railSections = [
                 <div class="entry-meta">
                   <span class="lang-en">{p.applicantEn}</span>
                   <span class="lang-zh">{p.applicantZh}</span>
+                  {' · '}
+                  <a href={`/patents/${p.number}/`}>
+                    <span class="lang-en">Details</span>
+                    <span class="lang-zh">详情</span>
+                  </a>
+                  {p.pdf && (
+                    <>
+                      {' · '}
+                      <a href={p.pdf} download={`${p.number}.pdf`}>PDF</a>
+                    </>
+                  )}
                 </div>
               </div>
             </li>
@@ -449,14 +464,14 @@ const railSections = [
               <span class="entry-period">
                 {p.date}
                 <br />
-                <a href={`https://patents.google.com/patent/${p.number}/zh`} target="_blank" rel="noopener">
-                  {p.number}
-                </a>
+                <a href={`/patents/${p.number}/`}>{p.number}</a>
               </span>
               <div>
                 <div class="entry-title">
-                  <span class="lang-en">{p.titleEn}</span>
-                  <span class="lang-zh">{p.titleZh}</span>{' '}
+                  <a href={`/patents/${p.number}/`} style="color:inherit">
+                    <span class="lang-en">{p.titleEn}</span>
+                    <span class="lang-zh">{p.titleZh}</span>
+                  </a>{' '}
                   <span class="badge muted">
                     <span class="lang-en">{p.stage === 'published' ? 'Published' : 'Substantive Exam'}</span>
                     <span class="lang-zh">{p.stage === 'published' ? '已公开' : '实质审查'}</span>
@@ -484,6 +499,17 @@ const railSections = [
                 <div class="entry-meta">
                   <span class="lang-en">{p.applicantEn}</span>
                   <span class="lang-zh">{p.applicantZh}</span>
+                  {' · '}
+                  <a href={`/patents/${p.number}/`}>
+                    <span class="lang-en">Details</span>
+                    <span class="lang-zh">详情</span>
+                  </a>
+                  {p.pdf && (
+                    <>
+                      {' · '}
+                      <a href={p.pdf} download={`${p.number}.pdf`}>PDF</a>
+                    </>
+                  )}
                 </div>
               </div>
             </li>

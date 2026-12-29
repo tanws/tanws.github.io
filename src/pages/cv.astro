@@ -162,15 +162,20 @@ const countSub = pubs.filter((p) => p.data.category === 'submitted').length;
             <span class="period">
               {p.date}
               <br />
-              <a href={`https://patents.google.com/patent/${p.number}/zh`} target="_blank" rel="noopener">
-                {p.number}
-              </a>
+              <a href={`/patents/${p.number}/`}>{p.number}</a>
             </span>
             <div>
               <strong>
-                <span class="lang-en">{p.titleEn}</span>
-                <span class="lang-zh">{p.titleZh}</span>
+                <a href={`/patents/${p.number}/`} style="color:inherit">
+                  <span class="lang-en">{p.titleEn}</span>
+                  <span class="lang-zh">{p.titleZh}</span>
+                </a>
               </strong>
+              {p.pdf && (
+                <span class="no-print">
+                  {' '}<a href={p.pdf} download={`${p.number}.pdf`}>[PDF]</a>
+                </span>
+              )}
               <div class="cv-detail lang-en">{p.titleZh}</div>
               <div class="cv-detail">
                 <span class="lang-en">
@@ -209,15 +214,20 @@ const countSub = pubs.filter((p) => p.data.category === 'submitted').length;
             <span class="period">
               {p.date}
               <br />
-              <a href={`https://patents.google.com/patent/${p.number}/zh`} target="_blank" rel="noopener">
-                {p.number}
-              </a>
+              <a href={`/patents/${p.number}/`}>{p.number}</a>
             </span>
             <div>
               <strong>
-                <span class="lang-en">{p.titleEn}</span>
-                <span class="lang-zh">{p.titleZh}</span>
-              </strong>{' '}
+                <a href={`/patents/${p.number}/`} style="color:inherit">
+                  <span class="lang-en">{p.titleEn}</span>
+                  <span class="lang-zh">{p.titleZh}</span>
+                </a>
+              </strong>
+              {p.pdf && (
+                <span class="no-print">
+                  {' '}<a href={p.pdf} download={`${p.number}.pdf`}>[PDF]</a>
+                </span>
+              )}{' '}
               <span class="badge muted">
                 <span class="lang-en">{p.stage === 'published' ? 'Published' : 'Substantive Exam'}</span>
                 <span class="lang-zh">{p.stage === 'published' ? '已公开' : '实质审查'}</span>

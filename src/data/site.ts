@@ -111,7 +111,14 @@ export const site = {
     granted: [
       {
         number: 'CN121614791B',
+        applicationNo: 'CN202511814300.8',
         date: '2026-06-26',
+        filingDate: '2025-12-04',
+        pubDate: '2026-03-06',
+        examDate: '2026-03-24',
+        grantDate: '2026-06-26',
+        ipc: ['G01W1/02', 'G01W1/00', 'G06F18/20', 'G06T7/136', 'Y02A90/10'],
+        pdf: '',
         titleZh: '一种人工影响天气数据收集处理分析增雨潜力方法及系统',
         titleEn:
           'Method and System for Data Acquisition, Processing, and Precipitation-Enhancement Potential Assessment in Weather Modification',
@@ -119,10 +126,21 @@ export const site = {
         inventorsEn: ['Jianjun Li', 'Wangshu Tan', 'Chaojia Lin', 'Kai Chen'],
         applicantZh: '三维时空软件股份有限公司',
         applicantEn: '3D Space Software Co., Ltd.',
+        abstractZh:
+          '本发明公开一种人工影响天气数据收集处理分析增雨潜力方法及系统，包括以下步骤：对云层雷达数据和云层温度数据进行特征融合以构建云层温度-厚度-回波强度分布图，并进行图像切割处理以去除小于云层厚度阈值的图像区域；通过设置催化回波强度阈值范围从经切割处理的云层温度-厚度-回波强度分布图选取增雨催化目标区域，并进行增雨催化潜力体积比计算处理；基于不同时刻的增雨催化潜力体积比确定增雨催化目标区域各增长阶段，并从增雨催化目标区域中筛选出催化效率高的云层区域进行区域体积计算；基于催化效率高的云层区域的各增长阶段持续时间和各增长阶段所增长的体积以及过冷水含量，确定云层增雨催化潜力程度；实现保障增雨催化作业效果。',
+        abstractEn:
+          'Discloses a method and system for collecting, processing, and analyzing weather modification data to assess precipitation-enhancement potential. Cloud radar reflectivity and cloud temperature datasets are fused to construct a temperature–thickness–reflectivity distribution map, which is segmented to filter out regions below a cloud-thickness threshold. Candidate seeding zones are selected via reflectivity thresholds to compute seeding-potential volume ratios across temporal evolution stages. High-efficiency cloud regions are then identified, and their stage durations, volume growth, and supercooled liquid water content are combined to quantify overall cloud-seeding potential and ensure operational precipitation-enhancement effectiveness.',
       },
       {
         number: 'CN121286273B',
+        applicationNo: 'CN202511873073.6',
         date: '2026-03-03',
+        filingDate: '2025-12-12',
+        pubDate: '2026-01-09',
+        examDate: '2026-01-27',
+        grantDate: '2026-03-03',
+        ipc: ['Y02A90/10'],
+        pdf: '',
         titleZh: '一种人工影响天气作业的分批次催化可控增雨方法及系统',
         titleEn:
           'Method and System for Multi-Batch Cloud Seeding and Controllable Precipitation Enhancement in Weather Modification Operations',
@@ -130,10 +148,21 @@ export const site = {
         inventorsEn: ['Jianjun Li', 'Wangshu Tan', 'Yue Jian'],
         applicantZh: '三维时空软件股份有限公司',
         applicantEn: '3D Space Software Co., Ltd.',
+        abstractZh:
+          '本发明公开一种人工影响天气作业的分批次催化可控增雨方法及系统，涉及人工增雨技术领域，包括以下步骤：基于增雨初步方案确定初步增雨可补充云层冰晶浓度，并生成初步增雨可补充增雨催化总量；基于初步增雨可补充增雨催化总量生成分批次发射增雨催化量至目标区域云层，并获取目标区域云层回波数据进行催化回波特征提取以确定催化效果，并根据催化效果进行催化量补偿；实现通过云层增雨潜力快速判定该作业区域的云层是否具备增雨基础条件，根据该云层增雨潜力和作业区域雨量需求进行增雨条件匹配，得到增雨初步方案以确定初步增雨可补充增雨催化总量，并进行分批次发射增雨催化量至目标区域云层，提高催化效率和保证增雨效果。',
+        abstractEn:
+          'Discloses a multi-batch cloud-seeding method and system for controllable precipitation enhancement in weather modification operations. Based on a rapid assessment of cloud precipitation-enhancement potential and target rainfall demand, a preliminary seeding plan determines the required supplemental ice-crystal concentration and total seeding agent dosage. The total dosage is dispensed into the target cloud layer in sequential batches while monitoring real-time radar echo evolution to extract seeding-response signatures and dynamically compensate subsequent seeding dosages, improving seeding efficiency and operational reliability.',
       },
       {
         number: 'CN113552593B',
+        applicationNo: 'CN202110828197.8',
         date: '2023-12-29',
+        filingDate: '2021-07-21',
+        pubDate: '2021-10-26',
+        examDate: '2021-11-12',
+        grantDate: '2023-12-29',
+        ipc: ['G01S17/95', 'G01S7/4802', 'G01S7/495', 'Y02A90/10'],
+        pdf: '/patents/CN113552593B.pdf',
         titleZh: '荧光激光雷达障碍物排除方法',
         titleEn: 'Obstacle Rejection Method for Fluorescence Lidar',
         inventors: ['陈思颖', '马扬程', '陈和', '张寅超', '郭磐', '檀望舒', '李道明', '杨显'],
@@ -149,20 +178,42 @@ export const site = {
         ],
         applicantZh: '北京理工大学',
         applicantEn: 'Beijing Institute of Technology',
+        abstractZh:
+          '公开了荧光激光雷达障碍物排除方法，方法中，荧光激光雷达扫描探测获得荧光通道回波信号和弹性散射通道回波信号；矫正所述荧光通道回波信号和弹性散射通道回波信号；获得矫正后的荧光通道回波信号的峰值以及矫正后的弹性散射通道回波信号的峰值；比较所述弹性散射通道回波信号的峰值与预定弹性散射回波阈值以预判断障碍物，预判断存在障碍物时，将所述荧光通道回波信号的峰值与所述弹性散射通道回波信号峰值做比得到荧光-米信号比，将荧光-米信号比与预定荧光-米信号比阈值作比较，若荧光-米信号比小于荧光-米信号比阈值，则判定存在障碍物并排除。',
+        abstractEn:
+          'Discloses an obstacle rejection method for scanning fluorescence lidar. Return signals from both the fluorescence channel and elastic-scattering channel are acquired and calibrated to obtain peak intensities. Candidate obstacles are first screened by comparing the elastic-scattering peak against a predefined threshold; when a candidate obstacle is flagged, the fluorescence-to-Mie peak signal ratio is evaluated against a reference threshold, identifying and excluding hard-target obstacles whenever the ratio falls below the threshold.',
       },
       {
         number: 'CN113687519B',
+        applicationNo: 'CN202111071664.3',
         date: '2022-05-20',
+        filingDate: '2021-09-13',
+        pubDate: '2021-11-23',
+        examDate: '2021-12-10',
+        grantDate: '2022-05-20',
+        ipc: ['G02B27/0916', 'G02B27/0977', 'G02B27/0983'],
+        pdf: '/patents/CN113687519B.pdf',
         titleZh: '共焦抛物面反射扩束镜',
         titleEn: 'Confocal Parabolic Reflective Beam Expander',
         inventors: ['陈和', '孙雨婷', '陈思颖', '张寅超', '郭磐', '檀望舒'],
         inventorsEn: ['He Chen', 'Yuting Sun', 'Siying Chen', 'Yinchao Zhang', 'Pan Guo', 'Wangshu Tan'],
         applicantZh: '北京理工大学',
         applicantEn: 'Beijing Institute of Technology',
+        abstractZh:
+          '本发明公开了一种共焦抛物面反射扩束镜，共焦抛物面反射扩束镜中，第一抛物面反射镜具有第一曲率半径，第二抛物面反射镜具有第二曲率半径，第二抛物面反射镜和第一抛物面反射镜共焦同轴，入射光束沿光轴入射到第一抛物面反射镜，光轴旋转90°后入射到第二抛物面反射镜，光轴旋转90°后与入射光束方向相反以第一次扩束，第一双平面反射镜接收且反射第一次扩束后的入射光束，并将光轴旋转90°，第二双平面反射镜接收且反射来自第一双平面反射镜的反射光束，并将其光轴旋转90°，使得反射光束沿光轴入射到第一抛物面反射镜，第一抛物面反射镜将光轴旋转90°后入射到第二抛物面反射镜，光轴旋转90°后与入射光束方向相反以第二次扩束。',
+        abstractEn:
+          'Discloses a confocal parabolic reflective beam expander employing two coaxial, confocal parabolic mirrors with distinct radii of curvature together with two dual-plane mirrors. An incident laser beam undergoes a first expansion via the first and second parabolic mirrors, is folded through two 90° reflections by the dual-plane mirrors, and re-enters the parabolic pair to achieve a compact two-stage reflective beam expansion with zero chromatic aberration.',
       },
       {
         number: 'CN113625458B',
+        applicationNo: 'CN202111071857.9',
         date: '2022-04-22',
+        filingDate: '2021-09-13',
+        pubDate: '2021-11-09',
+        examDate: '2021-11-26',
+        grantDate: '2022-04-22',
+        ipc: ['G02B27/0916', 'G02B27/0955', 'G02B27/0977', 'G02B27/0983'],
+        pdf: '/patents/CN113625458B.pdf',
         titleZh: '双共焦反射式变倍扩束镜',
         titleEn: 'Dual-Confocal Reflective Variable-Magnification Beam Expander',
         inventors: ['陈和', '孙雨婷', '陈思颖', '张寅超', '郭磐', '檀望舒', '王立福', '蒋广翔'],
@@ -178,12 +229,23 @@ export const site = {
         ],
         applicantZh: '北京理工大学',
         applicantEn: 'Beijing Institute of Technology',
+        abstractZh:
+          '本发明公开了一种双共焦反射式变倍扩束镜，双共焦反射式变倍扩束镜中，第二抛物面反射镜和第一抛物面反射镜共焦同轴，二者顶点距离为二者的焦距之差，二者构成第一反射扩束系统，无焦变倍系统设在第一反射镜的反射光路上以第二次扩束来自第一反射镜的入射光束，第三抛物面反射镜具有第三曲率半径，第三抛物面反射镜和第二抛物面反射镜焦点重合，第三抛物面反射镜和第二抛物面反射镜构成第二反射扩束系统，使得来自第二反射镜的入射光束沿光轴入射到第三抛物面反射镜，光轴旋转90°后入射到第二抛物面反射镜，光轴旋转90°后与入射光束方向平行以实现第三次扩束。',
+        abstractEn:
+          'Discloses a dual-confocal reflective variable-magnification beam expander combining a first confocal coaxial parabolic mirror pair, an intermediate afocal zoom stage, and a second confocal parabolic pair sharing a common focal point with the second mirror. This three-stage reflective optical architecture enables flexible magnification adjustment while maintaining high beam quality and a compact footprint.',
       },
     ],
     examination: [
       {
         number: 'CN123239023A',
+        applicationNo: 'CN202611573045.7',
         date: '2026-12-08',
+        filingDate: '2026-10-12',
+        pubDate: '2026-12-08',
+        examDate: '',
+        grantDate: '',
+        ipc: [] as string[],
+        pdf: '',
         stage: 'published',
         titleZh: '一种人工影响天气无人机作业飞行路径优化避障方法及系统',
         titleEn:
@@ -192,10 +254,21 @@ export const site = {
         inventorsEn: ['Wangshu Tan', 'Jianjun Li'],
         applicantZh: '三维时空软件股份有限公司',
         applicantEn: '3D Space Software Co., Ltd.',
+        abstractZh:
+          '本发明公开一种人工影响天气无人机作业飞行路径优化避障方法及系统，涉及无人机作业路径优化技术领域，包括以下步骤：基于无人机飞行区域环境数据和空域限制数据，进行环境特征提取处理并构建无人机环境飞行约束；基于无人机环境飞行约束、无人机和催化目标区域坐标，生成无人机飞行路径初步方案；对无人机飞行路径初步方案进行路径平滑优化处理，得到无人机飞行优化路径；在无人机飞行的过程中，根据是否存在危险天气、新障碍物和新催化作业目标，进行调整无人机飞行姿态和重新规划无人机飞行路径；通过根据环境特征实时调整无人机飞行姿态和及时更新无人机飞行路径，实现保障无人机能够绕过危险天气与新障碍物，安全完成催化作业任务。',
+        abstractEn:
+          'Discloses a flight path optimization and obstacle avoidance method and system for UAV-based weather modification operations. Environmental meteorological data and airspace restriction datasets are processed to formulate flight constraints, generating a preliminary trajectory from the UAV position to target seeding coordinates that is subsequently smoothed. During flight, the system continuously monitors hazardous weather, newly detected obstacles, and updated seeding targets to adjust UAV attitude and dynamically replan safe, efficient seeding trajectories.',
       },
       {
         number: 'CN123112936A',
+        applicationNo: 'CN202611627486.0',
         date: '2026-11-17',
+        filingDate: '2026-10-21',
+        pubDate: '2026-11-17',
+        examDate: '2026-12-04',
+        grantDate: '',
+        ipc: [] as string[],
+        pdf: '',
         stage: 'examination',
         titleZh: '一种高空气象温湿廓线观测方法',
         titleEn: 'Observation Method for Upper-Air Meteorological Temperature and Humidity Profiles',
@@ -203,10 +276,21 @@ export const site = {
         inventorsEn: ['Wangshu Tan'],
         applicantZh: '三维时空软件股份有限公司',
         applicantEn: '3D Space Software Co., Ltd.',
+        abstractZh:
+          '本发明涉及大气遥感探测技术领域，公开了一种高空气象温湿廓线观测方法，拉曼激光雷达与微波辐射计同步探测大气状态；以微波辐射计初始大气温湿廓线反演结果为拟合基准，自拉曼激光雷达的散射光信号比值出发标定出反演常数，通过标定后的反演常数反演得到兼具数值准确性与垂直结构保真度的第一大气温湿廓线，再以第一大气温湿廓线作为一维变分反演的背景场修正微波辐射计反演的大气温湿廓线，并以修正后的第二大气温湿廓线回馈更新反演常数，实现标定方向与反演方向的同步改善，从而在无需外部探空标定的条件下输出高精度的高空气象温湿廓线观测结果。',
+        abstractEn:
+          'Discloses an upper-air meteorological temperature and humidity profile observation method integrating synchronous Raman lidar and microwave radiometer measurements. Initial microwave radiometer profiles serve as a fitting reference to calibrate Raman lidar signal-ratio retrieval constants, producing a first profile combining numerical accuracy and vertical structural fidelity. This profile is then used as the background field in a 1D-Var retrieval to refine the microwave radiometer profile, which in turn feeds back to iteratively update the lidar calibration constants—achieving high-precision upper-air profiles without external radiosonde calibration.',
       },
       {
         number: 'CN120971284A',
+        applicationNo: 'CN202511039394.6',
         date: '2025-11-18',
+        filingDate: '2025-07-28',
+        pubDate: '2025-11-18',
+        examDate: '2025-12-05',
+        grantDate: '',
+        ipc: ['G01N15/0205', 'G01D21/02', 'G01N15/00', 'G01N15/02', 'G06F17/10'],
+        pdf: '',
         stage: 'examination',
         titleZh: '一种基于双OPS的气溶胶吸湿增长因子的测量方法及装置',
         titleEn:
@@ -215,10 +299,21 @@ export const site = {
         inventorsEn: ['Gang Zhao', 'Wangshu Tan', 'Bin Lin', 'Jianjun Li', 'Ke Lin'],
         applicantZh: '三维时空软件股份有限公司',
         applicantEn: '3D Space Software Co., Ltd.',
+        abstractZh:
+          '本发明公开了一种基于双OPS的气溶胶吸湿增长因子的测量方法及装置。本发明采用干燥管以及第一和第二光学粒子谱仪，得到气溶胶干燥后和未干燥的粒径分布，利用测量的整个气溶胶的粒径谱分布来反演得到吸湿增长因子；直接采用湿粒径气溶胶计算得到的散射强度分布谱得到第二总散射强度，通过干粒径气溶胶结合吸湿增长模型计算得到的吸湿后气溶胶特性得到第一总散强度，利用梯度下降法改变吸湿增长因子的初始值，直到第一总散射强度和第二总散射强度相等，反演得到气溶胶吸湿增长因子；本发明显著降低仪器成本，不需要加湿单元控制仪器设备湿度，显著减低了维护难度；本发明利用测量的整个气溶胶粒径谱分布来反演得到吸湿增长因子，误差更小。',
+        abstractEn:
+          'Discloses a method and apparatus for measuring aerosol hygroscopic growth factor using dual Optical Particle Sizers (OPS) and a drying tube. Dry and ambient (undried) aerosol particle size distributions are measured simultaneously; the total light-scattering intensity derived from ambient measurements is matched against forward-modeled scattering from dry size distributions coupled with a hygroscopic growth model via gradient-descent optimization. The approach eliminates active humidification control, lowers instrument cost and maintenance complexity, and reduces retrieval error by utilizing the full aerosol size spectrum.',
       },
       {
         number: 'CN120948304A',
+        applicationNo: 'CN202511039393.1',
         date: '2025-11-14',
+        filingDate: '2025-07-28',
+        pubDate: '2025-11-14',
+        examDate: '2025-12-02',
+        grantDate: '',
+        ipc: ['G01N15/0205', 'G01D21/02', 'G01N15/02', 'G01N15/06'],
+        pdf: '',
         stage: 'examination',
         titleZh: '一种大气环境云凝结核浓度的测量方法及装置',
         titleEn:
@@ -227,10 +322,21 @@ export const site = {
         inventorsEn: ['Gang Zhao', 'Wangshu Tan', 'Bin Lin', 'Jianjun Li', 'Ke Lin'],
         applicantZh: '三维时空软件股份有限公司',
         applicantEn: '3D Space Software Co., Ltd.',
+        abstractZh:
+          '本发明公开了一种大气环境云凝结核浓度的测量方法及装置。本发明采用干燥管以及第一和第二光学粒子谱仪，得到气溶胶干燥后和未干燥的粒径分布，利用测量的整个气溶胶的粒径谱分布来反演得到吸湿增长因子；直接采用湿粒径气溶胶计算得到的散射强度分布谱得到第二总散射强度，通过干粒径气溶胶结合吸湿增长模型计算得到的散射强度分布谱得到第一总散射强度，利用梯度下降法反演得到吸湿增长因子，结合气溶胶的临界直径和干燥后的浓度，计算云凝结核浓度；本发明显著降低仪器成本，不需要加湿单元控制仪器设备湿度，显著减低了维护难度；本发明利用测量的整个气溶胶粒径谱分布来反演得到吸湿增长因子，误差更小，后续计算得到云凝结核浓度更准确。',
+        abstractEn:
+          'Discloses a method and apparatus for measuring atmospheric cloud condensation nuclei (CCN) number concentration using a drying tube and dual Optical Particle Sizers (OPS). Dry and ambient aerosol size distributions are acquired to retrieve the aerosol hygroscopic growth factor through gradient-descent matching of total scattering intensities, and CCN number concentration is subsequently derived from the critical activation diameter and dry particle concentration—substantially reducing instrument cost and maintenance while improving accuracy.',
       },
       {
         number: 'CN120948303A',
+        applicationNo: 'CN202511039391.2',
         date: '2025-11-14',
+        filingDate: '2025-07-28',
+        pubDate: '2025-11-14',
+        examDate: '2025-12-02',
+        grantDate: '',
+        ipc: ['G01N15/0205', 'G01D21/02', 'G01N15/00', 'G01N15/02', 'G16C20/20'],
+        pdf: '/patents/CN120948303A.pdf',
         stage: 'examination',
         titleZh: '一种大气环境气溶胶含水量的测量方法及装置',
         titleEn: 'Method and Apparatus for Measuring Atmospheric Aerosol Liquid Water Content (ALWC)',
@@ -238,10 +344,21 @@ export const site = {
         inventorsEn: ['Gang Zhao', 'Wangshu Tan', 'Bin Lin', 'Jianjun Li', 'Ke Lin'],
         applicantZh: '三维时空软件股份有限公司',
         applicantEn: '3D Space Software Co., Ltd.',
+        abstractZh:
+          '本发明公开了一种大气环境气溶胶含水量的测量方法及装置。本发明采用干燥管以及第一和第二光学粒子谱仪，得到气溶胶干燥和未干燥的粒径分布，利用测量的整个气溶胶的粒径谱分布来反演得到吸湿增长因子，再根据卡帕寇拉理论公式计算在气溶胶在环境湿度下吸湿增长后的粒径，进而得到环境气溶胶的含水量；本发明不采用差分电迁移分析仪，显著降低仪器成本；并且不需要加湿单元控制仪器设备湿度，显著减低了维护难度；本发明反演方法中利用测量的整个气溶胶粒径谱分布来反演得到吸湿增长因子，然后再计算得到气溶胶的含水量，误差更小。',
+        abstractEn:
+          'Discloses a method and apparatus for measuring atmospheric aerosol liquid water content (ALWC) using a drying tube and dual Optical Particle Sizers (OPS). Full dry and ambient aerosol size distributions are used to retrieve the hygroscopic growth factor, from which hygroscopically grown particle diameters under ambient relative humidity and the resulting ALWC are computed via κ-Köhler theory. Avoiding differential mobility analyzers and active humidifiers markedly cuts hardware cost and maintenance while minimizing retrieval error.',
       },
       {
         number: 'CN118583320A',
+        applicationNo: 'CN202410626982.9',
         date: '2024-09-03',
+        filingDate: '2024-05-20',
+        pubDate: '2024-09-03',
+        examDate: '2024-09-20',
+        grantDate: '',
+        ipc: ['G01K11/324', 'G01S17/86', 'G01S17/88', 'G01S7/497', 'G06N7/01'],
+        pdf: '/patents/CN118583320A.pdf',
         stage: 'examination',
         titleZh: '纯转动拉曼-瑞利测温激光雷达探测不确定度评估方法、设备及产品',
         titleEn:
@@ -250,10 +367,21 @@ export const site = {
         inventorsEn: ['Siying Chen', 'Rongzheng Cao', 'Wangshu Tan', 'He Chen', 'Pan Guo'],
         applicantZh: '北京理工大学',
         applicantEn: 'Beijing Institute of Technology',
+        abstractZh:
+          '本发明公开的纯转动拉曼-瑞利测温激光雷达探测不确定度评估方法、设备及产品，涉及测试测量领域。本发明采用多次单脉冲仿真过程作为内层嵌套过程，基于大气状态和仪器参数进行仿真，而信号探测过程中引入的不确定度源也在该过程输入，可以得到多组携带不确定度的单脉冲信号。采用多次蒙特卡洛试验过程作为外层嵌套过程，这一过程基于多组单脉冲信号产生一组反演廓线，反演过程中引入了参考值不确定度源，以得到多组反演误差廓线，并对反演误差廓线在每个距离门上取标准差，获得测量不确定度廓线。基于此，本发明能够同时考虑信号探测过程与信号反演过程引入的不确定度源，实现系统整体数据产品质量情况的精确反映。',
+        abstractEn:
+          'Discloses a nested simulation method, device, and product for evaluating temperature retrieval uncertainty in pure rotational Raman–Rayleigh lidar. An inner loop simulates repeated single-pulse lidar returns incorporating atmospheric states, instrument parameters, and detection-stage uncertainty sources, while an outer Monte Carlo loop performs temperature retrievals incorporating reference-value uncertainties to obtain ensembles of retrieval error profiles and range-resolved measurement uncertainty profiles.',
       },
       {
         number: 'CN118565656A',
+        applicationNo: 'CN202410620388.9',
         date: '2024-08-30',
+        filingDate: '2024-05-20',
+        pubDate: '2024-08-30',
+        examDate: '2024-09-17',
+        grantDate: '',
+        ipc: ['G01K11/324', 'G01S17/86', 'G01S17/88', 'G01S7/497', 'Y02A90/10'],
+        pdf: '/patents/CN118565656A.pdf',
         stage: 'examination',
         titleZh: '纯转动拉曼激光雷达温度探测不确定度评定方法、设备及产品',
         titleEn:
@@ -262,10 +390,21 @@ export const site = {
         inventorsEn: ['Siying Chen', 'Rongzheng Cao', 'Pan Guo', 'Wangshu Tan', 'He Chen'],
         applicantZh: '北京理工大学',
         applicantEn: 'Beijing Institute of Technology',
+        abstractZh:
+          '本发明公开的纯转动拉曼激光雷达温度探测不确定度评定方法、设备及产品，涉及测试测量领域。本发明在获取探测信号后，采用测量不确定度表达指南法和蒙特卡洛法对待评定的不确定度分量进行不确定度评定，得到不确定度分量评定结果，根据不确定度分量评定结果得到组合不确定度，以提高不同不确定度源的适用性以及高动态范围探测信号的兼容性。',
+        abstractEn:
+          'Discloses a method, device, and product for assessing temperature measurement uncertainty in pure rotational Raman lidar. After acquiring return signals, both the Guide to the Expression of Uncertainty in Measurement (GUM) framework and Monte Carlo Method (MCM) are applied to evaluate individual uncertainty components and derive combined temperature uncertainty, improving applicability across diverse uncertainty sources and high-dynamic-range signals.',
       },
       {
         number: 'CN118565655A',
+        applicationNo: 'CN202410620397.8',
         date: '2024-08-30',
+        filingDate: '2024-05-20',
+        pubDate: '2024-08-30',
+        examDate: '2024-09-17',
+        grantDate: '',
+        ipc: ['G01K11/32', 'G01S17/86', 'G01S17/88', 'G01S7/497', 'Y02A90/10'],
+        pdf: '/patents/CN118565655A.pdf',
         stage: 'examination',
         titleZh: '瑞利测温激光雷达温度探测不确定度评定方法、设备及产品',
         titleEn:
@@ -274,10 +413,21 @@ export const site = {
         inventorsEn: ['Siying Chen', 'Rongzheng Cao', 'He Chen', 'Wangshu Tan', 'Pan Guo'],
         applicantZh: '北京理工大学',
         applicantEn: 'Beijing Institute of Technology',
+        abstractZh:
+          '本发明公开的瑞利测温激光雷达温度探测不确定度评定方法、设备及产品，涉及测试测量领域。本发明基于获取的探测信号和不确定度源进行待评定参数(指探测温度和探测密度)的不确定度评定，利用GUM法得到不同不确定度分量的不确定度快速评定公式，同时利用MCM法解决使用迭代法对大气透过率校正所引起的不确定度评定问题，得到反演密度不确定度和反演温度不确定度。可以从已经探测到的信号出发对反演结果进行评定，其能够实现快速的反演温度不确定度评定，同时也可以进行反演密度的不确定度评定。',
+        abstractEn:
+          'Discloses a method, device, and product for evaluating temperature and atmospheric density measurement uncertainty in Rayleigh lidar. Analytical GUM formulas are combined with Monte Carlo simulation (accounting for iterative atmospheric transmittance correction) to rapidly quantify both retrieved density uncertainty and retrieved temperature uncertainty directly from observed lidar returns.',
       },
       {
         number: 'CN118033674A',
+        applicationNo: 'CN202410122982.5',
         date: '2024-05-14',
+        filingDate: '2024-01-30',
+        pubDate: '2024-05-14',
+        examDate: '2024-05-31',
+        grantDate: '',
+        ipc: ['G01S17/95', 'G01S7/4802', 'G01S7/497'],
+        pdf: '/patents/CN118033674A.pdf',
         stage: 'examination',
         titleZh: '一种针对人工排放气溶胶的激光雷达信号降噪方法及系统',
         titleEn: 'Lidar Signal Denoising Method and System for Artificially Emitted Aerosols',
@@ -286,10 +436,21 @@ export const site = {
         applicantZh: '北京理工大学长三角研究院（嘉兴）、北京理工大学',
         applicantEn:
           'Yangtze River Delta Research Institute of Beijing Institute of Technology (Jiaxing); Beijing Institute of Technology',
+        abstractZh:
+          '本发明公开一种针对人工排放气溶胶的激光雷达信号降噪方法及系统，涉及信号降噪处理技术领域。本发明通过剥离信号峰，可以根据不同的需求对剩下的信号进行不同力度的滤波，以更好地抑制噪声；并且，通过将剥离出的信号峰还原到降噪后信号的对应位置上，能够在有效抑制噪声的同时，极大程度地保留人工排放气溶胶信号峰的细节信息。',
+        abstractEn:
+          'Discloses a lidar signal denoising method and system tailored to artificially emitted aerosols. By detecting and separating sharp aerosol signal peaks prior to applying adaptive-strength noise filtering to the background signal, and subsequently restoring the isolated peaks to their original positions, the method strongly suppresses background noise while preserving fine structural details of artificial aerosol plumes.',
       },
       {
         number: 'CN117929221A',
+        applicationNo: 'CN202410094679.9',
         date: '2024-04-26',
+        filingDate: '2024-01-23',
+        pubDate: '2024-04-26',
+        examDate: '2024-05-14',
+        grantDate: '',
+        ipc: ['G01N15/06'],
+        pdf: '/patents/CN117929221A.pdf',
         stage: 'examination',
         titleZh: 'Scheimpflug成像的粉尘浓度测量系统及方法',
         titleEn: 'Scheimpflug Imaging-Based Dust Concentration Measurement System and Method',
@@ -306,6 +467,10 @@ export const site = {
         applicantZh: '北京理工大学长三角研究院（嘉兴）、北京理工大学',
         applicantEn:
           'Yangtze River Delta Research Institute of Beijing Institute of Technology (Jiaxing); Beijing Institute of Technology',
+        abstractZh:
+          'Scheimpflug成像的粉尘浓度测量系统及方法，系统中，激光器朝粉尘发射激光束；整形模块放置于激光器与粉尘之间以将激光束整形为连续波片状平面激光，连续波片状平面激光经由粉尘产生散射光；滤光片朝向粉尘以对粉尘散射光进行滤光；光学镜头放置于滤光片远离粉尘的一侧以将粉尘散射光汇聚成像；可变衰减片放置于光学镜头远离滤光片的一侧以缩小不同探测距离的粉尘散射光的强度差异；图像采集模块放置于可变衰减片远离光学镜头的一侧以将光学镜头汇聚的粉尘散射光信号转化为数字信号。激光器、光学镜头和图像采集模块为Scheimpflug成像关系，处理器连接并控制激光器和图像采集模块，处理器基于数字信号生成粉尘浓度分布。',
+        abstractEn:
+          'Discloses a dust concentration measurement system and method based on Scheimpflug imaging. A laser beam is shaped into a continuous-wave planar light sheet illuminating airborne dust; scattered light passes through an optical filter, imaging lens, and variable attenuator (to compress range-dependent intensity dynamic range) onto an image sensor arranged in the Scheimpflug configuration with the laser and lens, enabling spatial dust concentration distribution retrieval.',
       },
     ],
   },
@@ -400,6 +565,7 @@ export const site = {
   nav: [
     { label: 'Home', labelZh: '首页', href: '/' },
     { label: 'Publications', labelZh: '论文', href: '/publications/' },
+    { label: 'Patents', labelZh: '专利', href: '/patents/' },
     { label: 'CV', labelZh: '简历', href: '/cv/' },
     { label: 'Contact', labelZh: '联系', href: '/#contact' },
   ],

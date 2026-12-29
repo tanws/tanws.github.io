@@ -1,0 +1,206 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  const granted = site.patents.granted.map((p) => ({
+    params: { id: p.number },
+    props: { patent: p, isGranted: true, stage: 'granted' as const },
+  }));
+  const examination = site.patents.examination.map((p) => ({
+    params: { id: p.number },
+    props: { patent: p, isGranted: false, stage: p.stage },
+  }));
+  return [...granted, ...examination];
+}
+
+const { patent: p, isGranted, stage } = Astro.props;
+const statusEn = isGranted ? 'Granted' : stage === 'published' ? 'Published' : 'Substantive Exam';
+const statusZh = isGranted ? '已授权' : stage === 'published' ? '已公开' : '实质审查';
+const year = (p.grantDate || p.pubDate || p.filingDate).slice(0, 4);
+
+const citeZh = `${p.inventors.join('、')}. ${p.titleZh}[P]. 中国发明专利：${p.number}，${p.date}.`;
+const citeEn = `${p.inventorsEn.join(', ')}. ${p.titleEn}. Chinese Invention Patent ${p.number}, ${p.date}.`;
+const bibtex = `@misc{${p.number.toLowerCase()},
+  title        = {${p.titleEn}},
+  author       = {${p.inventorsEn.join(' and ')}},
+  howpublished = {Chinese Invention Patent ${p.number}},
+  year         = {${year}},
+  note         = {Application No. ${p.applicationNo}; ${statusEn}}
+}`;
+---
+
+<Base title={`${p.number} · ${p.titleZh}`} description={`${p.titleZh}（${p.number}）。${p.abstractZh.slice(0, 140)}`}>
+  <article class="article">
+    <p style="margin-bottom:0.65rem">
+      <span class={`badge ${isGranted ? 'accent' : 'muted'}`}>
+        <span class="lang-en">{statusEn}</span>
+        <span class="lang-zh">{statusZh}</span>
+      </span>{' '}
+      <span class="badge muted mono">{p.number}</span>
+    </p>
+
+    <h1>
+      <span class="lang-en">{p.titleEn}</span>
+      <span class="lang-zh">{p.titleZh}</span>
+    </h1>
+    <p class="title-en lang-en" style="font-size:1.05rem;margin-top:0.35rem">{p.titleZh}</p>
+
+    <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin:1.25rem 0 1.75rem">
+      {p.pdf && (
+        <>
+          <a class="btn btn-primary btn-sm" href={p.pdf} download={`${p.number}.pdf`}>
+            <span class="lang-en">Download PDF</span>
+            <span class="lang-zh">下载全文 PDF</span>
+          </a>
+          <a class="btn btn-sm" href={p.pdf} target="_blank" rel="noopener">
+            <span class="lang-en">Open PDF</span>
+            <span class="lang-zh">在线查看 PDF</span>
+          </a>
+        </>
+      )}
+      <a class="btn btn-sm" href="/patents/">
+        <span class="lang-en">← All Patents</span>
+        <span class="lang-zh">← 全部专利</span>
+      </a>
+    </div>
+
+    <section class="cv-section" style="padding:1.2rem 1.6rem">
+      <div class="contact-grid">
+        <span class="contact-k">
+          <span class="lang-en">{isGranted ? 'Grant No.' : 'Publication No.'}</span>
+          <span class="lang-zh">{isGranted ? '授权公告号' : '申请公布号'}</span>
+        </span>
+        <div class="contact-v mono">{p.number}</div>
+      </div>
+
+      <div class="contact-grid">
+        <span class="contact-k">
+          <span class="lang-en">Application No.</span>
+          <span class="lang-zh">申请号</span>
+        </span>
+        <div class="contact-v mono">{p.applicationNo}</div>
+      </div>
+
+      <div class="contact-grid">
+        <span class="contact-k">
+          <span class="lang-en">Filing Date</span>
+          <span class="lang-zh">申请日</span>
+        </span>
+        <div class="contact-v mono">{p.filingDate}</div>
+      </div>
+
+      <div class="contact-grid">
+        <span class="contact-k">
+          <span class="lang-en">Publication Date</span>
+          <span class="lang-zh">公开日</span>
+        </span>
+        <div class="contact-v mono">{p.pubDate}</div>
+      </div>
+
+      {p.examDate && (
+        <div class="contact-grid">
+          <span class="contact-k">
+            <span class="lang-en">Substantive Exam</span>
+            <span class="lang-zh">实质审查生效日</span>
+          </span>
+          <div class="contact-v mono">{p.examDate}</div>
+        </div>
+      )}
+
+      {p.grantDate && (
+        <div class="contact-grid">
+          <span class="contact-k">
+            <span class="lang-en">Grant Date</span>
+            <span class="lang-zh">授权公告日</span>
+          </span>
+          <div class="contact-v mono">{p.grantDate}</div>
+        </div>
+      )}
+
+      <div class="contact-grid">
+        <span class="contact-k">
+          <span class="lang-en">Inventors</span>
+          <span class="lang-zh">发明人</span>
+        </span>
+        <div class="contact-v">
+          <span class="lang-en">
+            {p.inventorsEn.map((name, i) => (
+              <>
+                {site.selfNames.includes(name) ? <strong>{name}</strong> : name}
+                {i < p.inventorsEn.length - 1 ? ', ' : ''}
+              </>
+            ))}
+          </span>
+          <span class="lang-zh">
+            {p.inventors.map((name, i) => (
+              <>
+                {site.selfNames.includes(name) ? <strong>{name}</strong> : name}
+                {i < p.inventors.length - 1 ? '、' : ''}
+              </>
+            ))}
+          </span>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <span class="contact-k">
+          <span class="lang-en">Applicant</span>
+          <span class="lang-zh">申请人 / 专利权人</span>
+        </span>
+        <div class="contact-v">
+          <span class="lang-en">{p.applicantEn}</span>
+          <span class="lang-zh">{p.applicantZh}</span>
+        </div>
+      </div>
+
+      {p.ipc.length > 0 && (
+        <div class="contact-grid">
+          <span class="contact-k">
+            <span class="lang-en">IPC Codes</span>
+            <span class="lang-zh">IPC 分类号</span>
+          </span>
+          <div class="contact-v" style="gap:0.4rem">
+            {p.ipc.map((code) => <span class="badge muted mono">{code}</span>)}
+          </div>
+        </div>
+      )}
+    </section>
+
+    <h2>
+      <span class="lang-en">Abstract</span>
+      <span class="lang-zh">摘要</span>
+    </h2>
+    <p class="lang-en">{p.abstractEn}</p>
+    <p class="lang-zh">{p.abstractZh}</p>
+
+    <div class="lang-en" style="margin-top:1.25rem">
+      <h3 style="font-size:0.92rem;color:var(--subtle);font-family:var(--font-mono);margin-bottom:0.35rem">
+        Original Chinese Abstract
+      </h3>
+      <p style="color:var(--muted)">{p.abstractZh}</p>
+    </div>
+
+    {!p.pdf && (
+      <p style="margin-top:1.25rem;color:var(--subtle);font-size:0.92rem">
+        <span class="lang-en">Full specification PDF is not yet publicly available from CNIPA mirror sources.</span>
+        <span class="lang-zh">公开数据库暂未收录该专利的全文 PDF 文件。</span>
+      </p>
+    )}
+
+    <h2>
+      <span class="lang-en">Cite</span>
+      <span class="lang-zh">引用</span>
+    </h2>
+    <p class="lang-en">{citeEn}</p>
+    <p class="lang-zh">{citeZh}</p>
+    <pre><code>{bibtex}</code></pre>
+
+    <p style="margin-top:2rem">
+      <a href="/patents/">
+        <span class="lang-en">← All patents</span>
+        <span class="lang-zh">← 全部专利</span>
+      </a>
+    </p>
+  </article>
+</Base>

@@ -1,0 +1,178 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+
+const granted = site.patents.granted;
+const examination = site.patents.examination;
+const total = granted.length + examination.length;
+const pdfCount = [...granted, ...examination].filter((p) => p.pdf).length;
+---
+
+<Base
+  title="Patents"
+  description="檀望舒（Wangshu Tan）中国发明专利列表：涵盖已授权及实质审查阶段的人工影响天气、激光雷达遥感与气溶胶探测专利。Chinese invention patents of Wangshu Tan."
+>
+  <h1 style="margin-top:2.5rem">
+    <span class="lang-en">Patents</span>
+    <span class="lang-zh">发明专利</span>
+  </h1>
+
+  <div class="filters">
+    <input
+      id="pq"
+      type="search"
+      placeholder="Search title, number, inventor, applicant… / 搜索标题、专利号、发明人…"
+      aria-label="Search patents"
+    />
+    <select id="pstatus" aria-label="Filter by status">
+      <option value="">All ({total}) / 全部</option>
+      <option value="granted">Granted ({granted.length}) / 已授权</option>
+      <option value="examination">Substantive Exam &amp; Published ({examination.length}) / 实质审查与公开</option>
+    </select>
+  </div>
+
+  <p class="count">
+    <span id="pn">{total}</span>{' '}
+    <span class="lang-en">patents · {pdfCount} with downloadable PDFs</span>
+    <span class="lang-zh">项专利 · 其中 {pdfCount} 项提供全文 PDF 下载</span>
+  </p>
+
+  <section class="patent-group" data-group="granted">
+    <h2 class="year-head">
+      <span class="lang-en">Granted Patents ({granted.length})</span>
+      <span class="lang-zh">已授权专利（{granted.length} 项）</span>
+    </h2>
+    {granted.map((p) => {
+      const search = `${p.number} ${p.applicationNo} ${p.titleZh} ${p.titleEn} ${p.inventors.join(' ')} ${p.inventorsEn.join(' ')} ${p.applicantZh} ${p.applicantEn}`.toLowerCase();
+      return (
+        <article class="pub" data-status="granted" data-search={search}>
+          <h3>
+            <a href={`/patents/${p.number}/`}>
+              <span class="lang-en">{p.titleEn}</span>
+              <span class="lang-zh">{p.titleZh}</span>
+            </a>
+          </h3>
+          <p class="title-en lang-en">{p.titleZh}</p>
+          <p class="authors">
+            <span class="lang-en">
+              {p.inventorsEn.map((name, i) => (
+                <>
+                  {site.selfNames.includes(name) ? <strong>{name}</strong> : name}
+                  {i < p.inventorsEn.length - 1 ? ', ' : ''}
+                </>
+              ))}
+            </span>
+            <span class="lang-zh">
+              {p.inventors.map((name, i) => (
+                <>
+                  {site.selfNames.includes(name) ? <strong>{name}</strong> : name}
+                  {i < p.inventors.length - 1 ? '、' : ''}
+                </>
+              ))}
+            </span>
+          </p>
+          <p class="meta">
+            <span class="mono">{p.number}</span> · {p.grantDate} ·
+            <span class="lang-en"> {p.applicantEn}</span>
+            <span class="lang-zh"> {p.applicantZh}</span>
+            <span class="badge accent">
+              <span class="lang-en">Granted</span>
+              <span class="lang-zh">已授权</span>
+            </span>
+          </p>
+          <p class="links">
+            <a href={`/patents/${p.number}/`}>
+              <span class="lang-en">Details</span>
+              <span class="lang-zh">摘要与详情</span>
+            </a>
+            {p.pdf && (
+              <a href={p.pdf} download={`${p.number}.pdf`}>PDF</a>
+            )}
+          </p>
+        </article>
+      );
+    })}
+  </section>
+
+  <section class="patent-group" data-group="examination">
+    <h2 class="year-head">
+      <span class="lang-en">Under Substantive Examination / Published ({examination.length})</span>
+      <span class="lang-zh">实质审查阶段 / 已公开（{examination.length} 项）</span>
+    </h2>
+    {examination.map((p) => {
+      const search = `${p.number} ${p.applicationNo} ${p.titleZh} ${p.titleEn} ${p.inventors.join(' ')} ${p.inventorsEn.join(' ')} ${p.applicantZh} ${p.applicantEn}`.toLowerCase();
+      return (
+        <article class="pub" data-status="examination" data-search={search}>
+          <h3>
+            <a href={`/patents/${p.number}/`}>
+              <span class="lang-en">{p.titleEn}</span>
+              <span class="lang-zh">{p.titleZh}</span>
+            </a>
+          </h3>
+          <p class="title-en lang-en">{p.titleZh}</p>
+          <p class="authors">
+            <span class="lang-en">
+              {p.inventorsEn.map((name, i) => (
+                <>
+                  {site.selfNames.includes(name) ? <strong>{name}</strong> : name}
+                  {i < p.inventorsEn.length - 1 ? ', ' : ''}
+                </>
+              ))}
+            </span>
+            <span class="lang-zh">
+              {p.inventors.map((name, i) => (
+                <>
+                  {site.selfNames.includes(name) ? <strong>{name}</strong> : name}
+                  {i < p.inventors.length - 1 ? '、' : ''}
+                </>
+              ))}
+            </span>
+          </p>
+          <p class="meta">
+            <span class="mono">{p.number}</span> · {p.pubDate} ·
+            <span class="lang-en"> {p.applicantEn}</span>
+            <span class="lang-zh"> {p.applicantZh}</span>
+            <span class="badge muted">
+              <span class="lang-en">{p.stage === 'published' ? 'Published' : 'Substantive Exam'}</span>
+              <span class="lang-zh">{p.stage === 'published' ? '已公开' : '实质审查'}</span>
+            </span>
+          </p>
+          <p class="links">
+            <a href={`/patents/${p.number}/`}>
+              <span class="lang-en">Details</span>
+              <span class="lang-zh">摘要与详情</span>
+            </a>
+            {p.pdf && (
+              <a href={p.pdf} download={`${p.number}.pdf`}>PDF</a>
+            )}
+          </p>
+        </article>
+      );
+    })}
+  </section>
+</Base>
+
+<script>
+  const q = document.getElementById('pq') as HTMLInputElement;
+  const s = document.getElementById('pstatus') as HTMLSelectElement;
+  const n = document.getElementById('pn')!;
+  function apply() {
+    const term = q.value.trim().toLowerCase();
+    let count = 0;
+    document.querySelectorAll<HTMLElement>('.patent-group').forEach((g) => {
+      let visible = 0;
+      g.querySelectorAll<HTMLElement>('.pub').forEach((el) => {
+        const ok =
+          (!term || (el.dataset.search || '').includes(term)) &&
+          (!s.value || el.dataset.status === s.value);
+        el.hidden = !ok;
+        if (ok) visible++;
+      });
+      g.hidden = visible === 0;
+      count += visible;
+    });
+    n.textContent = String(count);
+  }
+  q.addEventListener('input', apply);
+  s.addEventListener('change', apply);
+</script>
