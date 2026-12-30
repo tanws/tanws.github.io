@@ -12,4 +12,5 @@ abstract: "Aerosol liquid water content (ALWC) plays fundamental roles in atmosp
 summary: ""
 featured: true
 image: "./featured.png"
+pdf: "/papers/profiling-aerosol-liquid-water-content-using-a-polarization-lidar.pdf"
 ---
