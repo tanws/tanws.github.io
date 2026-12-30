@@ -12,4 +12,5 @@ abstract: "The phase states of atmospheric aerosol particles affect their physic
 summary: ""
 featured: true
 image: "./featured.png"
+pdf: "/papers/potential-of-polarization-lidar-to-profile-the-urban-aerosol-phase-state-during-haze-episodes.pdf"
 ---
