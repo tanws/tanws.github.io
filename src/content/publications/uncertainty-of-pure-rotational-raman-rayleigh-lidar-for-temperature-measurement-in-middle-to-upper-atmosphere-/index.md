@@ -11,4 +11,5 @@ abstract: "This article initiates a series focusing on the uncertainties associa
 summary: ""
 featured: false
 correspondingAuthor: true
+pdf: "/papers/uncertainty-of-pure-rotational-raman-rayleigh-lidar-for-temperature-measurement-in-middle-to-upper-atmosphere-.pdf"
 ---
